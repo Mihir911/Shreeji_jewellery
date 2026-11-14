@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0d0a07" />
+    <title>Aurelia catalogue administration</title>
+    <style>
+      :root {
+        --aurelia-cream: #f4ecde;
+        --aurelia-gold: #cba55d;
+        --aurelia-wine: #6d2632;
+        --aurelia-bg: #0d0a07;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 85% 0, #2e1d0d, #0d0a07 43%);
+      }
+      ::selection {
+        background: var(--aurelia-gold);
+        color: #181006;
+      }
+      .aurelia-admin-notice {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding: 18px 4vw;
+        background: radial-gradient(circle at 85% 0, #2e1d0d, #0d0a07 70%);
+        color: #d6c4a7;
+        border-bottom: 1px solid #5c4528;
+        font:
+          12px/1.6 Arial,
+          sans-serif;
+      }
+      .aurelia-admin-notice:after {
+        content: "";
+        position: absolute;
+        left: 4vw;
+        right: 4vw;
+        bottom: -1px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--aurelia-gold),
+          transparent
+        );
+        opacity: 0.5;
+      }
+      .aurelia-admin-notice strong {
+        position: relative;
+        font:
+          28px Georgia,
+          serif;
+        letter-spacing: 5px;
+        color: var(--aurelia-cream);
+      }
+      .aurelia-admin-notice strong:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--aurelia-gold),
+          transparent
+        );
+        opacity: 0.45;
+      }
+      .aurelia-admin-notice strong span {
+        color: var(--aurelia-gold);
+      }
+      .aurelia-admin-notice p {
+        margin: 0;
+        max-width: 900px;
+      }
+      .aurelia-admin-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 38%, #241a10, #0d0a07 62%);
+        color: var(--aurelia-cream);
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+      }
+      .aurelia-admin-loader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .aurelia-loader-inner {
+        text-align: center;
+      }
+      .aurelia-loader-brand {
+        font:
+          30px Georgia,
+          serif;
+        letter-spacing: 8px;
+      }
+      .aurelia-loader-brand span {
+        color: var(--aurelia-gold);
+      }
+      .aurelia-loader-line {
+        width: 140px;
+        height: 1px;
+        margin: 22px auto 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--aurelia-gold),
+          transparent
+        );
+        animation: aureliaLoader 1.6s ease-in-out infinite;
+      }
+      .aurelia-loader-copy {
+        margin-top: 16px;
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #a99b87;
+      }
+      @keyframes aureliaLoader {
+        0%,
+        100% {
+          transform: scaleX(0.35);
+          opacity: 0.45;
+        }
+        50% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .aurelia-admin-loader {
+          transition: none;
+        }
+        .aurelia-loader-line {
+          animation: none;
+          transform: scaleX(1);
+          opacity: 0.8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="aurelia-admin-loader"
+      id="aurelia-admin-loader"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="aurelia-loader-inner">
+        <div class="aurelia-loader-brand">AUREL<span>IA</span></div>
+        <div class="aurelia-loader-line"></div>
+        <div class="aurelia-loader-copy">Opening catalogue</div>
+      </div>
+    </div>
+    <aside class="aurelia-admin-notice">
+      <strong>AUREL<span>IA</span></strong>
+      <p>
+        CATALOGUE CONTROL ROOM · Saving commits to GitHub. Changes become live
+        after the storefront deployment succeeds. Drafts remain unpublished.
+      </p>
+    </aside>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script type="module" src="/src/cms.jsx"></script>
+  </body>
+</html>

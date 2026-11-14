@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.npmrc.local
+.git-credentials
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local provider state
+.wrangler/
+.mf/
+.vite/
+.cache/
+.parcel-cache/
+
+# Generated builds and catalogues
+dist/
+.generated/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test and browser artefacts
+test-results/
+playwright-report/
+.playwright/
+docs/screenshots/
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+
+# Editor and operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Archived original references (private local-only)
+/the base/

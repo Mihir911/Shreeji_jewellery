@@ -1,0 +1,5 @@
+# Preserve owner data before migration
+
+legacy-products.json is a verbatim extraction of the original storefront's 12 DEFAULT_PRODUCTS, not a real published catalogue. Original HTML files now live in the local-only `the base/` folder, which is ignored by Git and excluded from deployment inputs. No owner browser storage is available to this process. On the original owner's browser, open the original admin and use Export JSON Backup before clearing anything. Compare that export with this archive; never assume defaults are latest.
+
+There are no authentic SKUs, validated composition or Cloudinary images. Therefore no structurally valid migration products are created yet: the contract requires owner-supplied SKUs even for saved drafts. After receiving nonsecret business content, create unpublished entries, set unverified optional values/price to null and omit unsupported claims. Upload approved photographs to Cloudinary. Never import the legacy stock, reviews, discounts or demo certification promises.
