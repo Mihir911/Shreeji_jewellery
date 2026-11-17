@@ -1,1 +1,15 @@
-{ "entries": [] }
+{
+  "entries": [
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "slug": "celeste",
+      "description": "",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/v1775410784/vartalap/avatars/fkgu2pq03drwzqx4niym.jpg",
+        "alt": "Celeste"
+      },
+      "published": true
+    }
+  ]
+}
