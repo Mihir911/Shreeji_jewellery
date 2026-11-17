@@ -52,3 +52,7 @@ services:
         sync: false
       - key: CLOUDINARY_API_KEY
         sync: false
+      - key: CLOUDINARY_UPLOAD_PRESET
+        sync: false
+      - key: STORE_WHATSAPP_NUMBER
+        sync: false

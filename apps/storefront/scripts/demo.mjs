@@ -41,6 +41,9 @@ export async function demoCatalog() {
             ]
           : [],
       price: p.price,
+      oldPrice: p.oldPrice ?? null,
+      stock: p.stock ?? null,
+      badge: p.badge ?? null,
       published: false,
       featured: i >= 2 && i < 10,
       trending: i % 2 === 0,
@@ -109,7 +112,10 @@ export async function demoCatalog() {
           "Signature edits built around modern romance, everyday radiance and celebration.",
         image: image(legacy[10].image, "Aurelia editorial jewellery"),
       },
-      reviews: extract("DEFAULT_REVIEWS"),
+      reviews: extract("DEFAULT_REVIEWS").map((r, i) => ({
+        id: "demo-review-" + (i + 1),
+        ...r,
+      })),
     },
   };
 }

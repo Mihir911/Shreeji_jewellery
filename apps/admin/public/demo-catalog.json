@@ -1,0 +1,820 @@
+{
+  "demo": true,
+  "products": [
+    {
+      "id": "demo-101",
+      "name": "Celeste Halo Diamond Ring",
+      "slug": "celeste-halo-diamond-ring",
+      "sku": "DEMO-101",
+      "description": "A luminous halo-inspired ring with a sculptural profile, designed for proposals, milestones and everyday brilliance.",
+      "category": "rings",
+      "collections": [
+        "celeste"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Celeste Halo Diamond Ring"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Celeste Halo Diamond Ring — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small (demo)"
+        },
+        {
+          "id": "medium",
+          "label": "Medium (demo)"
+        },
+        {
+          "id": "large",
+          "label": "Large (demo)"
+        }
+      ],
+      "price": 52768,
+      "oldPrice": 60440,
+      "stock": 12,
+      "badge": "Bestseller",
+      "published": true,
+      "featured": false,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-13",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Bestseller"
+    },
+    {
+      "id": "demo-102",
+      "name": "Noor Diamond Stud Earrings",
+      "slug": "noor-diamond-stud-earrings",
+      "sku": "DEMO-102",
+      "description": "Elegant diamond-inspired studs with a clean silhouette and refined setting for effortless day-to-night dressing.",
+      "category": "earrings",
+      "collections": [
+        "noor"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Noor Diamond Stud Earrings"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Noor Diamond Stud Earrings — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 38039,
+      "oldPrice": 42322,
+      "stock": 18,
+      "badge": "New",
+      "published": true,
+      "featured": false,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-12",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "New"
+    },
+    {
+      "id": "demo-103",
+      "name": "Astra Ruby Bracelet",
+      "slug": "astra-ruby-bracelet",
+      "sku": "DEMO-103",
+      "description": "A graceful bracelet blending warm rose-gold tones with a ruby-inspired centre detail and bright accents.",
+      "category": "bracelets",
+      "collections": [
+        "astra"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Astra Ruby Bracelet"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Astra Ruby Bracelet — alternate demo crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 72042,
+      "oldPrice": 81661,
+      "stock": 8,
+      "badge": "Signature",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-11",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Signature"
+    },
+    {
+      "id": "demo-104",
+      "name": "Mira Teardrop Pendant",
+      "slug": "mira-teardrop-pendant",
+      "sku": "DEMO-104",
+      "description": "A teardrop pendant with a modern refined line, created to layer beautifully or shine on its own.",
+      "category": "pendants",
+      "collections": [
+        "mira"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Mira Teardrop Pendant"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Mira Teardrop Pendant — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small (demo)"
+        },
+        {
+          "id": "medium",
+          "label": "Medium (demo)"
+        },
+        {
+          "id": "large",
+          "label": "Large (demo)"
+        }
+      ],
+      "price": 65603,
+      "oldPrice": 73028,
+      "stock": 10,
+      "badge": "New",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-10",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "New"
+    },
+    {
+      "id": "demo-105",
+      "name": "Aurora Diamond Necklace",
+      "slug": "aurora-diamond-necklace",
+      "sku": "DEMO-105",
+      "description": "A statement necklace with elegant rhythm and luminous detailing for weddings, receptions and landmark celebrations.",
+      "category": "necklaces",
+      "collections": [
+        "aurora"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Aurora Diamond Necklace"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Aurora Diamond Necklace — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "18KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 180131,
+      "oldPrice": 192536,
+      "stock": 5,
+      "badge": "Icon",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-09",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Icon"
+    },
+    {
+      "id": "demo-106",
+      "name": "Liora Gold Hoops",
+      "slug": "liora-gold-hoops",
+      "sku": "DEMO-106",
+      "description": "Polished hoops with a soft architectural curve and lightweight construction for all-day wear.",
+      "category": "earrings",
+      "collections": [
+        "everyday"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Liora Gold Hoops"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Liora Gold Hoops — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 45519,
+      "oldPrice": 50884,
+      "stock": 22,
+      "badge": "Most Loved",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-08",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Most Loved"
+    },
+    {
+      "id": "demo-107",
+      "name": "Elara Solitaire Ring",
+      "slug": "elara-solitaire-ring",
+      "sku": "DEMO-107",
+      "description": "A timeless solitaire-inspired ring with a graceful band designed around a radiant centre stone.",
+      "category": "rings",
+      "collections": [
+        "promise"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Elara Solitaire Ring"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Elara Solitaire Ring — alternate demo crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "18KT",
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small (demo)"
+        },
+        {
+          "id": "medium",
+          "label": "Medium (demo)"
+        },
+        {
+          "id": "large",
+          "label": "Large (demo)"
+        }
+      ],
+      "price": 94065,
+      "oldPrice": 102657,
+      "stock": 7,
+      "badge": "Engagement",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-07",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Engagement"
+    },
+    {
+      "id": "demo-108",
+      "name": "Serein Layered Chain",
+      "slug": "serein-layered-chain",
+      "sku": "DEMO-108",
+      "description": "A delicate layered chain look that pairs beautifully with shirts, dresses and festive separates.",
+      "category": "necklaces",
+      "collections": [
+        "everyday"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Serein Layered Chain"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Serein Layered Chain — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 80131,
+      "oldPrice": 92536,
+      "stock": 15,
+      "badge": "Trending",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-06",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Trending"
+    },
+    {
+      "id": "demo-109",
+      "name": "Aekta Diamond Bangle",
+      "slug": "aekta-diamond-bangle",
+      "sku": "DEMO-109",
+      "description": "A polished bangle with a modern diamond-inspired pattern, balanced for festive and formal styling.",
+      "category": "bangles",
+      "collections": [
+        "aekta"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Aekta Diamond Bangle"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Aekta Diamond Bangle — alternate demo crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 164408,
+      "oldPrice": 181220,
+      "stock": 4,
+      "badge": "Collection",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": false,
+      "createdAt": "2026-11-05",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Collection"
+    },
+    {
+      "id": "demo-110",
+      "name": "Amara Mangalsutra",
+      "slug": "amara-mangalsutra",
+      "sku": "DEMO-110",
+      "description": "A contemporary mangalsutra that brings together traditional black-bead cues and a clean modern pendant.",
+      "category": "mangalsutra",
+      "collections": [
+        "amara"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Amara Mangalsutra"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Amara Mangalsutra — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small (demo)"
+        },
+        {
+          "id": "medium",
+          "label": "Medium (demo)"
+        },
+        {
+          "id": "large",
+          "label": "Large (demo)"
+        }
+      ],
+      "price": 49936,
+      "oldPrice": 50745,
+      "stock": 9,
+      "badge": "Bestseller",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": false,
+      "createdAt": "2026-11-04",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Bestseller"
+    },
+    {
+      "id": "demo-111",
+      "name": "Crown Star Diamond Ring",
+      "slug": "crown-star-diamond-ring",
+      "sku": "DEMO-111",
+      "description": "A high-brilliance ring inspired by star geometry, with a refined setting that catches light from every angle.",
+      "category": "rings",
+      "collections": [
+        "crown-star"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1603561596112-db1d7d140b8c?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Crown Star Diamond Ring"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1603561596112-db1d7d140b8c?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Crown Star Diamond Ring — alternate demo crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "18KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 108186,
+      "oldPrice": 124872,
+      "stock": 6,
+      "badge": "Premium",
+      "published": true,
+      "featured": false,
+      "trending": true,
+      "newArrival": false,
+      "createdAt": "2026-11-03",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Premium"
+    },
+    {
+      "id": "demo-112",
+      "name": "Solis Pendant Set",
+      "slug": "solis-pendant-set",
+      "sku": "DEMO-112",
+      "description": "A gift-ready pendant set with floral-inspired geometry and polished finishing.",
+      "category": "pendants",
+      "collections": [
+        "solis"
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1200&q=88",
+          "alt": "Solis Pendant Set"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1400&q=88&crop=entropy",
+          "alt": "Solis Pendant Set — alternate demo crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "gemstones": [],
+      "variants": [],
+      "price": 53013,
+      "oldPrice": 59987,
+      "stock": 11,
+      "badge": "Gift Pick",
+      "published": true,
+      "featured": false,
+      "trending": false,
+      "newArrival": false,
+      "createdAt": "2026-11-02",
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "demoBadge": "Gift Pick"
+    }
+  ],
+  "categories": [
+    {
+      "id": "rings",
+      "slug": "rings",
+      "name": "Rings",
+      "description": "Explore the rings edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Rings jewellery"
+      }
+    },
+    {
+      "id": "earrings",
+      "slug": "earrings",
+      "name": "Earrings",
+      "description": "Explore the earrings edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Earrings jewellery"
+      }
+    },
+    {
+      "id": "bracelets",
+      "slug": "bracelets",
+      "name": "Bracelets",
+      "description": "Explore the bracelets edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Bracelets jewellery"
+      }
+    },
+    {
+      "id": "pendants",
+      "slug": "pendants",
+      "name": "Pendants",
+      "description": "Explore the pendants edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Pendants jewellery"
+      }
+    },
+    {
+      "id": "necklaces",
+      "slug": "necklaces",
+      "name": "Necklaces",
+      "description": "Explore the necklaces edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Necklaces jewellery"
+      }
+    },
+    {
+      "id": "bangles",
+      "slug": "bangles",
+      "name": "Bangles",
+      "description": "Explore the bangles edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Bangles jewellery"
+      }
+    },
+    {
+      "id": "mangalsutra",
+      "slug": "mangalsutra",
+      "name": "Mangalsutra",
+      "description": "Explore the mangalsutra edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Mangalsutra jewellery"
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "celeste",
+      "slug": "celeste",
+      "name": "Celeste",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Celeste collection"
+      }
+    },
+    {
+      "id": "noor",
+      "slug": "noor",
+      "name": "Noor",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Noor collection"
+      }
+    },
+    {
+      "id": "astra",
+      "slug": "astra",
+      "name": "Astra",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Astra collection"
+      }
+    },
+    {
+      "id": "mira",
+      "slug": "mira",
+      "name": "Mira",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Mira collection"
+      }
+    },
+    {
+      "id": "aurora",
+      "slug": "aurora",
+      "name": "Aurora",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Aurora collection"
+      }
+    },
+    {
+      "id": "everyday",
+      "slug": "everyday",
+      "name": "Everyday",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Everyday collection"
+      }
+    },
+    {
+      "id": "promise",
+      "slug": "promise",
+      "name": "Promise",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Promise collection"
+      }
+    },
+    {
+      "id": "aekta",
+      "slug": "aekta",
+      "name": "Aekta",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Aekta collection"
+      }
+    },
+    {
+      "id": "amara",
+      "slug": "amara",
+      "name": "Amara",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Amara collection"
+      }
+    },
+    {
+      "id": "crown-star",
+      "slug": "crown-star",
+      "name": "Crown Star",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1603561596112-db1d7d140b8c?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Crown Star collection"
+      }
+    },
+    {
+      "id": "solis",
+      "slug": "solis",
+      "name": "Solis",
+      "description": "A curated Aurelia demo edit.",
+      "published": true,
+      "image": {
+        "url": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Solis collection"
+      }
+    }
+  ],
+  "homepage": {
+    "banners": [
+      {
+        "id": "demo-banner-1",
+        "eyebrow": "THE BRIDAL EDIT",
+        "title": "A love story, set in light.",
+        "subtitle": "Discover statement diamonds and warm gold tones created for forever moments.",
+        "cta": "Explore Bridal",
+        "path": "/collections/",
+        "image": {
+          "url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=90",
+          "alt": "A love story, set in light."
+        },
+        "published": true
+      },
+      {
+        "id": "demo-banner-2",
+        "eyebrow": "NEW ICONS",
+        "title": "Made for now. Kept for always.",
+        "subtitle": "Modern rings, earrings and necklaces with refined silhouettes and effortless brilliance.",
+        "cta": "Shop New Arrivals",
+        "path": "/shop/",
+        "image": {
+          "url": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1800&q=90",
+          "alt": "Made for now. Kept for always."
+        },
+        "published": true
+      },
+      {
+        "id": "demo-banner-3",
+        "eyebrow": "GIFTING",
+        "title": "Beautiful beginnings deserve beautiful things.",
+        "subtitle": "Thoughtful jewellery picks for birthdays, anniversaries, milestones and new chapters.",
+        "cta": "Discover Gifts",
+        "path": "/collections/",
+        "image": {
+          "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=90",
+          "alt": "Beautiful beginnings deserve beautiful things."
+        },
+        "published": true
+      }
+    ],
+    "editorial": {
+      "title": "Diamonds that become part of your story.",
+      "description": "Signature edits built around modern romance, everyday radiance and celebration.",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1603561596112-db1d7d140b8c?auto=format&fit=crop&w=1200&q=88",
+        "alt": "Aurelia editorial jewellery"
+      }
+    },
+    "reviews": [
+      {
+        "id": "demo-review-1",
+        "name": "Riya Patel",
+        "city": "Ahmedabad",
+        "text": "The website made it very easy to compare designs. The collection felt premium and the WhatsApp assistance was quick and helpful.",
+        "rating": 5
+      },
+      {
+        "id": "demo-review-2",
+        "name": "Meera Shah",
+        "city": "Surat",
+        "text": "I loved the presentation and smooth shopping experience. The jewellery looked beautiful and the checkout flow was simple.",
+        "rating": 5
+      },
+      {
+        "id": "demo-review-3",
+        "name": "Kavya Mehta",
+        "city": "Mumbai",
+        "text": "The AI stylist helped me shortlist a gift within my budget. Very polished experience from browsing to enquiry.",
+        "rating": 5
+      },
+      {
+        "id": "demo-review-4",
+        "name": "Nisha Desai",
+        "city": "Vadodara",
+        "text": "Fast, clean and mobile-friendly. Product images and collections are very easy to browse.",
+        "rating": 5
+      }
+    ]
+  }
+}

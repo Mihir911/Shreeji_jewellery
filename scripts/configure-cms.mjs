@@ -76,6 +76,19 @@ const fields = [
     required: false,
     default: null,
   }),
+  f("oldPrice", "number", {
+    value_type: "float",
+    min: 0,
+    required: false,
+    default: null,
+  }),
+  f("stock", "number", {
+    value_type: "int",
+    min: 0,
+    required: false,
+    default: null,
+  }),
+  optional("badge"),
   ...["published", "featured", "trending", "newArrival"].map(flag),
   f("createdAt", "datetime", {
     format: "YYYY-MM-DD",
@@ -157,6 +170,18 @@ const config = {
                 }),
               ],
             }),
+            list("reviews", [
+              f("id"),
+              f("name"),
+              f("city"),
+              f("text", "text"),
+              f("rating", "number", {
+                value_type: "int",
+                min: 1,
+                max: 5,
+                required: true,
+              }),
+            ]),
           ],
         },
       ],

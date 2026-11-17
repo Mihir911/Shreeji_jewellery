@@ -154,7 +154,7 @@ function Hero({ banners }) {
     </section>
   );
 }
-function Reviews({ reviews }) {
+function Reviews({ reviews, demo }) {
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(3);
   useEffect(() => {
@@ -192,13 +192,16 @@ function Reviews({ reviews }) {
           }}
         >
           {reviews.map((r) => (
-            <article className="review-card" key={r.name}>
-              <div className="stars" aria-label="Sample five star rating">
+            <article className="review-card" key={r.id || r.name}>
+              <div className="stars" aria-label="Five star rating">
                 {"★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}
               </div>
               <p>“{r.text}”</p>
               <b>{r.name}</b>
-              <small>{r.city} · Demo review</small>
+              <small>
+                {r.city}
+                {demo ? " · Demo review" : ""}
+              </small>
             </article>
           ))}
         </div>
@@ -358,7 +361,7 @@ function Card({ p, categories, wishlist, wish }) {
       <a className="product-image" href={"/products/" + p.slug + "/"}>
         <Image image={p.images[0]} />
         <span className="product-badge">
-          {p.demoBadge || (p.newArrival ? "New" : "Aurelia")}
+          {p.badge || p.demoBadge || (p.newArrival ? "New" : "Aurelia")}
         </span>
         <span className="quick">View product</span>
       </a>
@@ -375,7 +378,12 @@ function Card({ p, categories, wishlist, wish }) {
         <h3>
           <a href={"/products/" + p.slug + "/"}>{p.name}</a>
         </h3>
-        <p>{price(p)}</p>
+        <p>
+          {price(p)}
+          {typeof p.oldPrice === "number" && p.oldPrice > (p.price ?? 0) && (
+            <s className="old">{price({ ...p, price: p.oldPrice })}</s>
+          )}
+        </p>
         <button
           className="save-piece"
           aria-pressed={wishlist.includes(p.id)}
@@ -796,20 +804,26 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
                 ))}
               </div>
             </section>
-            <section className="reviews">
-              <div className="section-title reveal">
-                <div className="eyebrow light">
-                  Sample testimonials · demo only
-                </div>
-                <h2>People love the experience.</h2>
+          </>
+        )}
+        {homepage.reviews?.length > 0 && (
+          <section className="reviews">
+            <div className="section-title reveal">
+              <div className="eyebrow light">
+                {catalog.demo
+                  ? "Sample testimonials · demo only"
+                  : "Customer notes"}
+              </div>
+              <h2>People love the experience.</h2>
+              {catalog.demo && (
                 <p>
                   Original layout preview. These are example reviews, not
                   verified customer testimonials.
                 </p>
-              </div>
-              <Reviews reviews={homepage.reviews} />
-            </section>
-          </>
+              )}
+            </div>
+            <Reviews reviews={homepage.reviews} demo={catalog.demo} />
+          </section>
         )}
         {collections.length > 0 && (
           <section className="section">

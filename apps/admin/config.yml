@@ -181,6 +181,31 @@
           "default": null
         },
         {
+          "name": "oldPrice",
+          "label": "oldPrice",
+          "widget": "number",
+          "value_type": "float",
+          "min": 0,
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "stock",
+          "label": "stock",
+          "widget": "number",
+          "value_type": "int",
+          "min": 0,
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "badge",
+          "label": "badge",
+          "widget": "string",
+          "required": false,
+          "default": null
+        },
+        {
           "name": "published",
           "label": "published",
           "widget": "boolean",
@@ -491,6 +516,44 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "reviews",
+              "label": "reviews",
+              "widget": "list",
+              "fields": [
+                {
+                  "name": "id",
+                  "label": "id",
+                  "widget": "string"
+                },
+                {
+                  "name": "name",
+                  "label": "name",
+                  "widget": "string"
+                },
+                {
+                  "name": "city",
+                  "label": "city",
+                  "widget": "string"
+                },
+                {
+                  "name": "text",
+                  "label": "text",
+                  "widget": "text"
+                },
+                {
+                  "name": "rating",
+                  "label": "rating",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 5,
+                  "required": true
+                }
+              ],
+              "default": [],
+              "required": false
             }
           ]
         }

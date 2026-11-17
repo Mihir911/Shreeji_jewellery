@@ -2,6 +2,12 @@ import { z } from "zod";
 const text = (max = 300) => z.string().trim().min(1).max(max);
 const id = text(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const nullable = (max) => text(max).nullable();
+const money = z
+  .number()
+  .finite()
+  .nonnegative()
+  .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6)
+  .nullable();
 export const imageSchema = z
   .object({
     url: z
@@ -41,12 +47,10 @@ export const productSchema = z
     purity: nullable(100),
     gemstones: z.array(text(100)).max(30),
     variants: z.array(z.object({ id, label: text(100) }).strict()).max(100),
-    price: z
-      .number()
-      .finite()
-      .nonnegative()
-      .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6)
-      .nullable(),
+    price: money,
+    oldPrice: money.default(null),
+    stock: z.number().int().nonnegative().nullable().default(null),
+    badge: nullable(40).default(null),
     published: z.boolean(),
     featured: z.boolean(),
     trending: z.boolean(),
@@ -122,6 +126,20 @@ export const homepageSchema = z
         image: imageSchema.nullable(),
       })
       .strict(),
+    reviews: z
+      .array(
+        z
+          .object({
+            id,
+            name: text(100),
+            city: text(100),
+            text: text(1000),
+            rating: z.number().int().min(1).max(5),
+          })
+          .strict(),
+      )
+      .max(50)
+      .default([]),
   })
   .strict();
 export function validateCatalog(raw, cloud) {

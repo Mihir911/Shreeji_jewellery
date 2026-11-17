@@ -18,6 +18,11 @@ const config = {
   githubClientSecret: "fixture-secret",
   ownerGithubId: "123",
   githubRepo: "owner/private",
+  branch: "main",
+  siteUrl: "https://www.example.com",
+  cloudinaryCloudName: "test",
+  cloudinaryUploadPreset: "unsigned-fixture",
+  whatsapp: "919876543210",
   sessionHours: 12,
 };
 
@@ -76,6 +81,10 @@ test("admin server protects every route and binds OAuth to the password session"
     path.join(dist, "index.html"),
     "<!doctype html><title>Aurelia admin shell</title>",
   );
+  await fs.writeFile(
+    path.join(dist, "dashboard.html"),
+    "<!doctype html><title>Aurelia dashboard shell</title>",
+  );
   await fs.mkdir(path.join(dist, "assets"));
   await fs.writeFile(path.join(dist, "assets", "app.js"), "console.log(1)");
   await fs.writeFile(path.join(dist, "config.yml"), "should-not-be-served");
@@ -133,7 +142,23 @@ test("admin server protects every route and binds OAuth to the password session"
 
   const shell = await request(port, "/", { headers: cookieHeader });
   assert.equal(shell.status, 200);
-  assert.match(shell.body, /Aurelia admin shell/);
+  assert.match(shell.body, /Aurelia dashboard shell/);
+  const cms = await request(port, "/cms", { headers: cookieHeader });
+  assert.equal(cms.status, 200);
+  assert.match(cms.body, /Aurelia admin shell/);
+  const apiConfig = await request(port, "/api/config", {
+    headers: cookieHeader,
+  });
+  assert.equal(apiConfig.status, 200);
+  const apiConfigBody = JSON.parse(apiConfig.body);
+  assert.equal(apiConfigBody.repo, "owner/private");
+  assert.equal(apiConfigBody.branch, "main");
+  assert.equal(apiConfigBody.siteUrl, "https://www.example.com");
+  assert.equal(apiConfigBody.cloudName, "test");
+  assert.equal(apiConfigBody.uploadPreset, "unsigned-fixture");
+  assert.equal(apiConfigBody.whatsapp, "919876543210");
+  assert.ok(!apiConfig.body.includes(config.password));
+  assert.ok(!apiConfig.body.includes(config.sessionSecret));
   const asset = await request(port, "/assets/app.js", {
     headers: cookieHeader,
   });
@@ -144,6 +169,37 @@ test("admin server protects every route and binds OAuth to the password session"
   });
   assert.equal(configYml.status, 200);
   assert.equal(configYml.body, "{}");
+
+  const invalidApi = await request(port, "/api/validate", {
+    method: "POST",
+    headers: { Cookie: session, "Content-Type": "application/json" },
+    body: JSON.stringify({ products: [], categories: [], collections: [], homepage: {} }),
+  });
+  assert.equal(invalidApi.status, 422);
+  assert.match(invalidApi.body, /error/);
+  const validCatalogue = {
+    products: [],
+    categories: [],
+    collections: [],
+    homepage: {
+      banners: [],
+      editorial: { title: "Test", description: "Test", image: null },
+      reviews: [],
+    },
+  };
+  const validApi = await request(port, "/api/validate", {
+    method: "POST",
+    headers: { Cookie: session, "Content-Type": "application/json" },
+    body: JSON.stringify(validCatalogue),
+  });
+  assert.equal(validApi.status, 200);
+  assert.deepEqual(JSON.parse(validApi.body).counts, {
+    products: 0,
+    categories: 0,
+    collections: 0,
+    banners: 0,
+    reviews: 0,
+  });
 
   const auth = await request(
     port,

@@ -4,7 +4,7 @@ This guide describes the implemented local code and configuration templates. It 
 
 ## 1. What the project does
 
-Aurelia is a React jewellery discovery website with favourites and a WhatsApp enquiry basket. Visitors have no accounts or payment checkout. Catalogue JSON is the source of truth. Decap commits owner edits to one private GitHub repository. A successful storefront build then makes published content visible. There are exactly two intended deployments: public Render static storefront and one integrated Render admin Node service (password gate, Decap OAuth and asset protection together).
+Aurelia is a React jewellery discovery website with favourites and a WhatsApp enquiry basket. Visitors have no accounts or payment checkout. Catalogue JSON is the source of truth. The protected admin commits owner edits to one private GitHub repository. A successful storefront build then makes published content visible. There are exactly two intended deployments: public Render static storefront and one integrated Render admin Node service (password gate, GitHub OAuth, custom dashboard, optional Decap fallback and asset protection together).
 
 ```text
 jwellery_web/
@@ -39,7 +39,7 @@ jwellery_web/
     screenshots/                     synthetic test layouts
 ```
 
-Tech: pinned React, Vite, Zod, Decap CMS, Cloudinary integration, jose JWT verification, Node test runner and Playwright/Edge. Root npm lockfile pins transitive installation. Admin bundle is separate from public bundle. No database is used; only the Render admin has a runtime server.
+Tech: pinned React, Vite, Zod, custom vanilla-JS admin dashboard, Decap CMS fallback, Cloudinary integration, jose JWT verification, Node test runner and Playwright/Edge. Root npm lockfile pins transitive installation. Admin bundle is separate from public bundle. No database is used; only the Render admin has a runtime server.
 
 ## 2. Run locally
 
@@ -52,7 +52,7 @@ npm run dev
 
 Open the local URL printed by Vite. The real source catalogue is empty until owner-confirmed products are supplied. Original browser-only admin changes are not available to this process: export JSON Backup from the original owner's browser before clearing anything, then compare with docs/migration/legacy-products.json. Preserve that export privately, outside public folders.
 
-Run `npm test` for unit/handler/static-output tests. This builds a synthetic public product and private draft fixture into storefront dist. Run `node scripts/browser-check.mjs` afterward for local Edge UI checks. Those fixture artifacts are NOT a business site and must never be deployed. Rebuild the actual source catalogue before any deployment. `node scripts/admin-browser-check.mjs` checks bundled Decap login UI using an isolated local test server; it does not exercise the production password gate or GitHub OAuth callback.
+Run `npm test` for unit/handler/static-output tests. This builds a synthetic public product and private draft fixture into storefront dist. Run `node scripts/browser-check.mjs` afterward for local Edge UI checks. Those fixture artifacts are NOT a business site and must never be deployed. Rebuild the actual source catalogue before any deployment. `node scripts/admin-browser-check.mjs` checks the bundled Decap login UI using an isolated local test server; the custom dashboard is covered by HTTP/API smoke tests, not a full browser OAuth flow.
 
 ## 3. Configure public values
 
@@ -78,7 +78,7 @@ These are explicit TEST values and are not business configuration. Do not deploy
 
 ## 4. Configure GitHub and admin after separate authorization
 
-Create or select ONE private repository and confirm publication branch. This workspace was not a repository at audit time; no remote was silently created. Recommended identity is an owner-controlled project-only GitHub account, with MFA and offline recovery codes. Avoid granting it access to unrelated repositories. Standard repo OAuth scope is broad; the CMS repository setting does not restrict a stolen token to that repository or content folder.
+Create or select ONE private repository and confirm publication branch. A local Git repository with an origin now exists; remote privacy, branch protection and Render integration remain unverified. No remote was silently created by this work. Recommended identity is an owner-controlled project-only GitHub account, with MFA and offline recovery codes. Avoid granting it access to unrelated repositories. Standard repo OAuth scope is broad; the CMS repository setting does not restrict a stolen token to that repository or content folder.
 
 Edit public placeholders in scripts/configure-cms.mjs: repo, branch, base_url/site_domain, site_url, Cloudinary cloud_name and public api_key. Run `node scripts/configure-cms.mjs`. It regenerates apps/admin/config.json and YAML-compatible config.yml/public/config.yml. Do not hand-edit only one generated copy. Build `npm run build:admin`.
 
@@ -92,15 +92,15 @@ Read RENDER_DEPLOYMENT.md before enabling. Every path, including `/auth`, `/call
 
 ## 5. Cloudinary and images
 
-Owner logs in to the Cloudinary account matching configured public API key. Decap's registered media library opens Cloudinary to upload/browse/select. In a product image-list row select URL from the library, then enter meaningful alt text. Reorder rows to choose primary image (first). Keep original media backups separately from Git. No raw image or Git LFS upload is part of the catalogue workflow. Public build rejects non-HTTPS, wrong cloud and non-image/upload URLs. Never commit an API secret.
+The primary dashboard at `/` can upload through an optional unsigned `CLOUDINARY_UPLOAD_PRESET` and otherwise accepts a pasted Cloudinary URL. The legacy Decap surface at `/cms` can use its registered media library. Either way, enter meaningful alt text, use the first image as primary, and keep original media backups separately from Git. No raw image or Git LFS upload is part of the catalogue workflow. Public build rejects non-HTTPS, wrong cloud and non-image/upload URLs. Never commit an API secret.
 
 Images use reserved dimensions, responsive width transformations and lazy loading below the first main image. Public URLs do not make draft media confidential. Do not delete a shared Cloudinary asset merely because a product was deleted; older live deployments/backups may still reference it. Check real media-library login/upload/selection on the chosen account before launch; that has not been tested here.
 
 ## 6. Products and taxonomy
 
-1. Sign in through the Render admin password page, then GitHub OAuth in Decap.
-2. Add categories and collections under Catalogue settings first. Their JSON files contain entries lists with stable id, name, slug, description, optional image and published flag.
-3. Create Product with immutable id, name, separate slug, authentic SKU, description, category and createdAt date. Product filename is id.json. Title changes do not rename it. Do not change an existing ID; SKU must be supplied by the owner.
+1. Sign in through the Render admin password page, then connect GitHub from the custom dashboard at `/`. The legacy Decap UI remains at `/cms` for advanced recovery edits.
+2. Add categories and collections under Catalogue settings first. Their JSON files contain entries lists with stable id, name, slug, description, optional image and published flag. The dashboard creates missing taxonomy entries when a product is saved.
+3. In the primary dashboard, add a product by name, category, collection, description, price and images; immutable id, slug and internal SKU are generated behind the scenes and are not shown. Use `/cms` only when an advanced field must be edited directly. Product filename is id.json; title changes do not rename it. Do not change an existing ID or SKU.
 4. Keep published false while preparing. Drafts may have no images. Leave unverified optional specifications and price null. Do not infer composition or purity from old demo names. Prices are nonnegative INR, at most two decimal places.
 5. Add Cloudinary images/alt text and real variants with stable id and label. Reorder gallery images. Preview stays inside protected admin and is not a public draft URL.
 6. Save. The CMS validates structural data with the shared contract; complete cross-entry/reference validation runs at build. A commit may succeed while the build fails. Inspect build status/error before assuming a change is live.

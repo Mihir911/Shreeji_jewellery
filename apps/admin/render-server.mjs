@@ -6,12 +6,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SignJWT, jwtVerify } from "jose";
 import { ownerToken, popup } from "./worker/index.js";
+import { validateCatalog } from "@aurelia/catalog-contract";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const encoder = new TextEncoder();
 const SESSION_COOKIE = "__Host-aurelia_session";
 const STATE_COOKIE = "__Host-aurelia-state";
 const MAX_BODY = 4096;
+const MAX_API_BODY = 2 * 1024 * 1024;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_LOGIN_FAILURES = 5;
 const loginFailures = new Map();
@@ -76,6 +78,24 @@ export function readConfig(env = process.env) {
     throw Error("OWNER_GITHUB_ID must be the numeric GitHub account ID");
   if (!/^[\w.-]+\/[\w.-]+$/.test(env.GITHUB_REPO || ""))
     throw Error("GITHUB_REPO must be owner/repository");
+  const siteUrl = String(env.CMS_SITE_URL || "https://www.example.com")
+    .trim()
+    .replace(/\/+$/, "");
+  const parsedSite = new URL(siteUrl);
+  if (parsedSite.protocol !== "https:" || parsedSite.origin !== siteUrl)
+    throw Error("CMS_SITE_URL must be an exact HTTPS origin");
+  const branch = String(env.CMS_BRANCH || "main").trim();
+  if (!/^[\w./-]{1,120}$/.test(branch))
+    throw Error("CMS_BRANCH is invalid");
+  const cloudName = String(env.CLOUDINARY_CLOUD_NAME || "").trim();
+  if (cloudName && !/^[a-z0-9_-]{1,80}$/.test(cloudName))
+    throw Error("CLOUDINARY_CLOUD_NAME is invalid");
+  const uploadPreset = String(env.CLOUDINARY_UPLOAD_PRESET || "").trim();
+  if (uploadPreset && !/^[A-Za-z0-9_-]{1,80}$/.test(uploadPreset))
+    throw Error("CLOUDINARY_UPLOAD_PRESET is invalid");
+  const whatsapp = String(env.STORE_WHATSAPP_NUMBER || "").trim();
+  if (whatsapp && !/^[1-9]\d{7,14}$/.test(whatsapp))
+    throw Error("STORE_WHATSAPP_NUMBER must be international digits");
   return {
     origin,
     password: env.ADMIN_PASSWORD,
@@ -84,6 +104,11 @@ export function readConfig(env = process.env) {
     githubClientSecret: env.GITHUB_CLIENT_SECRET,
     ownerGithubId: String(env.OWNER_GITHUB_ID),
     githubRepo: env.GITHUB_REPO,
+    branch,
+    siteUrl,
+    cloudinaryCloudName: cloudName,
+    cloudinaryUploadPreset: uploadPreset,
+    whatsapp,
     sessionHours: Math.min(
       Math.max(Number(env.ADMIN_SESSION_HOURS) || 12, 1),
       168,
@@ -214,13 +239,13 @@ function requestOrigin(request) {
   return `${protocol}://${host}`.toLowerCase();
 }
 
-function readBody(request) {
+function readBody(request, limit = MAX_BODY) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
     request.on("data", (chunk) => {
       size += chunk.length;
-      if (size > MAX_BODY) {
+      if (size > limit) {
         reject(Error("Body too large"));
         request.destroy();
         return;
@@ -229,6 +254,12 @@ function readBody(request) {
     });
     request.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
     request.on("error", reject);
+  });
+}
+
+function sendJson(response, status, value) {
+  send(response, status, JSON.stringify(value), {
+    "Content-Type": "application/json; charset=utf-8",
   });
 }
 
@@ -282,58 +313,96 @@ function loginPage(error = "", next = "/") {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0a07">
-<title>Aurelia administration</title>
+<link rel="icon" href="data:,">
+<title>Aurelia Premium Admin Dashboard</title>
 <style>
-  :root { color-scheme: dark; --cream:#f4ecde; --gold:#cba55d; --wine:#6d2632; --ink:#0d0a07; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-    background:radial-gradient(circle at 80% 0,#2e1d0d,#0d0a07 46%);
-    color:var(--cream); font:14px/1.6 Arial,sans-serif; }
-  main { width:min(100%,420px); padding:38px 34px; border:1px solid #5c4528;
-    background:linear-gradient(145deg,#17110b,#0e0a07); box-shadow:0 30px 90px #0009; }
-  .brand { font:30px Georgia,serif; letter-spacing:7px; text-align:center; }
-  .brand span { color:var(--gold); }
-  .line { height:1px; margin:22px 0 26px;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent); }
-  p { margin:0 0 20px; color:#b8a68d; text-align:center; }
-  label { display:block; margin-bottom:8px; color:#d8c7ab; font-size:11px;
-    letter-spacing:2px; text-transform:uppercase; }
-  input { width:100%; padding:13px 14px; border:1px solid #5c4528; border-radius:0;
-    background:#0b0806; color:var(--cream); font:16px Georgia,serif; outline:none; }
-  input:focus { border-color:var(--gold); box-shadow:0 0 0 2px #cba55d33; }
-  button { width:100%; margin-top:20px; padding:14px; border:1px solid var(--gold);
-    background:var(--gold); color:#181006; cursor:pointer;
-    font:700 11px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; }
-  button:hover { background:#ddbd7e; }
-  .error { margin:0 0 18px; padding:10px 12px; border:1px solid #8f3f4d;
-    background:#6d263222; color:#f0c8cf; text-align:center; }
-  .foot { margin:24px 0 0; font-size:10px; letter-spacing:1px; color:#7f715f; }
+:root{--bg:#0f0c08;--panel:#17130e;--cream:#f4ecde;--gold:#cba55d;--muted:#a99b87;--line:#3c3021;--wine:#6d2632}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#2e1d0d,#0d0a07 43%);color:var(--cream);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.login{position:fixed;inset:0;z-index:100;background:#0d0a07;display:grid;place-items:center}.loginbox{width:min(440px,92vw);background:#17120d;border:1px solid #5c4528;padding:40px;border-radius:24px;text-align:center;box-shadow:0 35px 100px #0008}.brand{font:32px Georgia,serif;letter-spacing:5px}.brand span{color:var(--gold)}h1,h2,h3{font-family:Georgia,serif;font-weight:400}.loginbox h1{font-size:48px;margin:18px 0 8px}.muted{color:var(--muted)}input,textarea,select{width:100%;background:#0f0c08;color:white;border:1px solid #4b3a25;padding:12px;border-radius:9px;outline:0}.btn{border:0;background:linear-gradient(135deg,#e0c278,#a6742b);color:#181006;padding:12px 16px;border-radius:8px;font-weight:700}.full{width:100%;margin-top:12px}.error{padding:11px 12px;border:1px solid #8f3f4d;background:#6d263222;color:#f0c8cf;border-radius:9px;font-size:12px;line-height:1.5;margin:0 0 14px}.foot{display:block;margin-top:12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
 </style>
 </head>
 <body>
-<main>
-  <div class="brand">AUREL<span>IA</span></div>
-  <div class="line"></div>
-  <p>Catalogue control room</p>
-  ${error ? `<div class="error">${escapeHtml(error)}</div>` : ""}
-  <form method="post" action="/login">
-    <input type="hidden" name="next" value="${escapeHtml(next)}">
-    <label for="password">Administrator password</label>
-    <input id="password" name="password" type="password" required autofocus
-      autocomplete="current-password" spellcheck="false">
-    <button type="submit">Enter administration</button>
-  </form>
-  <p class="foot">PRIVATE · AUTHORISED OWNER ONLY</p>
-</main>
+<div class="login">
+  <div class="loginbox">
+    <div class="brand">AUREL<span>IA</span></div>
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Separate from the customer website.</p>
+    ${error ? `<div class="error">${escapeHtml(error)}</div>` : ""}
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="${escapeHtml(next)}">
+      <input id="password" name="password" type="password" placeholder="Password" required autofocus autocomplete="current-password" spellcheck="false" aria-label="Administrator password">
+      <button class="btn full" type="submit">Open Dashboard</button>
+    </form>
+    <small class="muted foot">Private · authorised owner only</small>
+  </div>
+</div>
 </body>
 </html>`;
 }
 
+async function handleApi(request, response, url, config) {
+  if (url.pathname === "/api/config") {
+    if (request.method !== "GET")
+      return fail(response, 405, "Method not allowed.");
+    return sendJson(response, 200, {
+      repo: config.githubRepo,
+      branch: config.branch,
+      siteUrl: config.siteUrl,
+      whatsapp: config.whatsapp,
+      cloudName: config.cloudinaryCloudName,
+      uploadPreset: config.cloudinaryUploadPreset,
+    });
+  }
+  if (url.pathname === "/api/validate") {
+    if (request.method !== "POST")
+      return fail(response, 405, "Method not allowed.");
+    if (
+      !String(request.headers["content-type"] || "").startsWith(
+        "application/json",
+      )
+    )
+      return sendJson(response, 415, { error: "Use application/json." });
+    let raw;
+    try {
+      raw = JSON.parse(await readBody(request, MAX_API_BODY));
+    } catch (error) {
+      return sendJson(response, error.message === "Body too large" ? 413 : 400, {
+        error:
+          error.message === "Body too large"
+            ? "Catalogue payload is too large."
+            : "Catalogue payload is not valid JSON.",
+      });
+    }
+    try {
+      const catalog = validateCatalog(raw, config.cloudinaryCloudName);
+      return sendJson(response, 200, {
+        ok: true,
+        counts: {
+          products: catalog.products.length,
+          categories: catalog.categories.length,
+          collections: catalog.collections.length,
+          banners: catalog.homepage.banners.length,
+          reviews: catalog.homepage.reviews.length,
+        },
+      });
+    } catch (error) {
+      return sendJson(response, 422, {
+        error: String(error.message || "Catalogue validation failed."),
+      });
+    }
+  }
+  return sendJson(response, 404, { error: "Unknown admin API route." });
+}
+
+function defaultDocument(distDir) {
+  const dashboard = path.join(distDir, "dashboard.html");
+  return fs.existsSync(dashboard) ? dashboard : path.join(distDir, "index.html");
+}
+
 function ensureDist(distDir) {
-  return fs.existsSync(path.join(distDir, "index.html"));
+  return fs.existsSync(defaultDocument(distDir));
 }
 
 function resolveStatic(distDir, pathname) {
@@ -369,7 +438,15 @@ async function serveStatic(request, response, pathname, distDir) {
     return fail(response, 405, "Method not allowed.");
   if (!ensureDist(distDir))
     return fail(response, 503, "Admin build is missing.");
-  let target = resolveStatic(distDir, pathname);
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  let target;
+  if (clean === "/" || clean === "/dashboard" || clean === "/index.html") {
+    target = defaultDocument(distDir);
+  } else if (clean === "/cms") {
+    target = path.join(distDir, "index.html");
+  } else {
+    target = resolveStatic(distDir, pathname);
+  }
   if (!target) return fail(response, 404, "Not found.");
   try {
     let stat = await fsp.stat(target);
@@ -380,7 +457,7 @@ async function serveStatic(request, response, pathname, distDir) {
     return await serveFile(request, response, target, stat);
   } catch {
     if (!path.extname(pathname)) {
-      const fallback = path.join(distDir, "index.html");
+      const fallback = defaultDocument(distDir);
       try {
         return await serveFile(
           request,
@@ -557,6 +634,8 @@ export function createAdminServer(config, options = {}) {
         }
         return fail(response, 401, "Authentication required.");
       }
+      if (url.pathname.startsWith("/api/"))
+        return handleApi(request, response, url, config);
       if (request.method !== "GET" && request.method !== "HEAD")
         return fail(response, 405, "Method not allowed.");
       if (url.pathname === "/config.yml")
