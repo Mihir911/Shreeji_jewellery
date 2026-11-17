@@ -1,15 +1,6 @@
 {
   "entries": [
     {
-<<<<<<< HEAD
-      "id": "bracelets",
-      "name": "Bracelets",
-      "slug": "bracelets",
-      "description": "",
-      "image": {
-        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/v1775410784/vartalap/avatars/fkgu2pq03drwzqx4niym.jpg",
-        "alt": "Bracelets"
-=======
       "id": "rings",
       "name": "Rings",
       "slug": "rings",
@@ -83,7 +74,6 @@
       "image": {
         "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-1.jpg",
         "alt": "Mangalsutra jewellery"
->>>>>>> f3fa4ae (final fix)
       },
       "published": true
     }

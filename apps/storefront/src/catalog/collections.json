@@ -4,12 +4,6 @@
       "id": "celeste",
       "name": "Celeste",
       "slug": "celeste",
-<<<<<<< HEAD
-      "description": "",
-      "image": {
-        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/v1775410784/vartalap/avatars/fkgu2pq03drwzqx4niym.jpg",
-        "alt": "Celeste"
-=======
       "description": "A curated Aurelia edit.",
       "image": {
         "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-1.jpg",
@@ -124,7 +118,6 @@
       "image": {
         "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/solis-pendant-set-1.jpg",
         "alt": "Solis collection"
->>>>>>> f3fa4ae (final fix)
       },
       "published": true
     }
