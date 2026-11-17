@@ -92,7 +92,7 @@ Read RENDER_DEPLOYMENT.md before enabling. Every path, including `/auth`, `/call
 
 ## 5. Cloudinary and images
 
-The primary dashboard at `/` can upload through an optional unsigned `CLOUDINARY_UPLOAD_PRESET` and otherwise accepts a pasted Cloudinary URL. The legacy Decap surface at `/cms` can use its registered media library. Either way, enter meaningful alt text, use the first image as primary, and keep original media backups separately from Git. No raw image or Git LFS upload is part of the catalogue workflow. Public build rejects non-HTTPS, wrong cloud and non-image/upload URLs. Never commit an API secret.
+The primary dashboard at `/` uploads through the required unsigned `CLOUDINARY_UPLOAD_PRESET` and stores only the resulting Cloudinary URL. The legacy Decap surface at `/cms` can use its registered media library. Either way, enter meaningful alt text, use the first image as primary, and keep original media backups separately from Git. No raw image or Git LFS upload is part of the catalogue workflow. Public build rejects non-HTTPS, wrong cloud and non-image/upload URLs. Never commit an API secret.
 
 Images use reserved dimensions, responsive width transformations and lazy loading below the first main image. Public URLs do not make draft media confidential. Do not delete a shared Cloudinary asset merely because a product was deleted; older live deployments/backups may still reference it. Check real media-library login/upload/selection on the chosen account before launch; that has not been tested here.
 
@@ -101,7 +101,7 @@ Images use reserved dimensions, responsive width transformations and lazy loadin
 1. Sign in through the Render admin password page, then connect GitHub from the custom dashboard at `/`. The legacy Decap UI remains at `/cms` for advanced recovery edits.
 2. Add categories and collections under Catalogue settings first. Their JSON files contain entries lists with stable id, name, slug, description, optional image and published flag. The dashboard creates missing taxonomy entries when a product is saved.
 3. In the primary dashboard, add a product by name, category, collection, description, price and images; immutable id, slug and internal SKU are generated behind the scenes and are not shown. Use `/cms` only when an advanced field must be edited directly. Product filename is id.json; title changes do not rename it. Do not change an existing ID or SKU.
-4. Keep published false while preparing. Drafts may have no images. Leave unverified optional specifications and price null. Do not infer composition or purity from old demo names. Prices are nonnegative INR, at most two decimal places.
+4. Keep published false while preparing. Drafts may have no images. Leave unverified optional specifications and price null. Do not infer composition or purity from legacy product names. Prices are nonnegative INR, at most two decimal places.
 5. Add Cloudinary images/alt text and real variants with stable id and label. Reorder gallery images. Preview stays inside protected admin and is not a public draft URL.
 6. Save. The CMS validates structural data with the shared contract; complete cross-entry/reference validation runs at build. A commit may succeed while the build fails. Inspect build status/error before assuming a change is live.
 7. Publish by setting published true only when image and published taxonomy references are valid. Featured/trending/newArrival flags control corresponding homepage sections and are editorial choices, never fabricated sales rankings.
@@ -110,7 +110,7 @@ Edit an existing product from Decap, save and wait for a successful storefront d
 
 Reassign/unpublish dependent products before deleting or unpublishing their category/collection. Builds reject broken references. Slugs should remain stable; changing a slug breaks old links unless an intentional redirect is added and tested. No generic homepage redirect disguises missing products.
 
-Homepage settings manage published banners, internal CTA paths and editorial copy/image. Product flags populate sections. Empty optional sections disappear. Collections use published taxonomy entries and product relationships. No demo testimonials, discounts, certification promises or fake availability is migrated.
+Homepage settings manage published banners, internal CTA paths and editorial copy/image. Product flags populate sections. Empty optional sections disappear. Collections use published taxonomy entries and product relationships. Replace any inherited sample claims with owner-verified content before making them customer-facing facts.
 
 ## 7. Customer workflow and browser storage
 

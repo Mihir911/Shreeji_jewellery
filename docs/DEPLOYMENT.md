@@ -18,8 +18,8 @@ The current deployment target is Render. See RENDER_DEPLOYMENT.md for exact serv
 ## 2. Admin: Render Node Web Service
 
 - Same repository, root installation. Build command: npm ci && CMS_REQUIRED=1 node scripts/configure-cms.mjs && npm run build:admin. Start command: node apps/admin/render-server.mjs. Health path: /health.
-- Public env: exact ADMIN_ORIGIN and CMS_ADMIN_ORIGIN, CMS_SITE_URL, CMS_REPO, CMS_BRANCH, numeric OWNER_GITHUB_ID, private GITHUB_REPO, public Cloudinary cloud name/key, optional CLOUDINARY_UPLOAD_PRESET and STORE_WHATSAPP_NUMBER. Secrets: ADMIN_PASSWORD, SESSION_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET.
-- The password gate protects every route, including /auth, /callback, /config.yml, /api/config, /demo-catalog.json and hashed/dashboard assets. Exact ADMIN_ORIGIN rejects alternate hostnames. GitHub OAuth additionally verifies the numeric owner and private-repo push permission. `/` serves the custom dashboard; `/cms` remains the protected Decap fallback.
+- Public env: exact ADMIN_ORIGIN and CMS_ADMIN_ORIGIN, CMS_SITE_URL, CMS_REPO, CMS_BRANCH, numeric OWNER_GITHUB_ID, private GITHUB_REPO, public Cloudinary cloud name/key, required CLOUDINARY_UPLOAD_PRESET for dashboard uploads and optional STORE_WHATSAPP_NUMBER. Secrets: ADMIN_PASSWORD, SESSION_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET.
+- The password gate protects every route, including /auth, /callback, /config.yml, /api/config and hashed/dashboard assets. Exact ADMIN_ORIGIN rejects alternate hostnames. GitHub OAuth additionally verifies the numeric owner and private-repo push permission. `/` serves the custom dashboard; `/cms` remains the protected Decap fallback.
 - GitHub OAuth application callback must exactly match ADMIN_ORIGIN/callback. Disable admin preview deployments unless they are also protected.
 - Keep provider request/trace logs from collecting callback query strings, credentials or response tokens; application code does not log secrets. Do not turn on request logging without redaction review.
 

@@ -1,0 +1,39 @@
+{
+  "id": "solis-pendant-set",
+  "name": "Solis Pendant Set",
+  "slug": "solis-pendant-set",
+  "sku": "AUR-112",
+  "description": "A gift-ready pendant set with floral-inspired geometry and polished finishing.",
+  "category": "pendants",
+  "collections": [
+    "solis"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/solis-pendant-set-1.jpg",
+      "alt": "Solis Pendant Set"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/solis-pendant-set-2.jpg",
+      "alt": "Solis Pendant Set — alternate crop"
+    }
+  ],
+  "material": "Yellow Gold",
+  "plating": null,
+  "purity": "14KT",
+  "gemstones": [],
+  "variants": [],
+  "price": 53013,
+  "oldPrice": 59987,
+  "stock": 11,
+  "badge": "Gift Pick",
+  "published": true,
+  "featured": false,
+  "trending": false,
+  "newArrival": false,
+  "createdAt": "2026-11-02",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

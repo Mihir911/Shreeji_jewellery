@@ -154,7 +154,7 @@ function Hero({ banners }) {
     </section>
   );
 }
-function Reviews({ reviews, demo }) {
+function Reviews({ reviews }) {
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(3);
   useEffect(() => {
@@ -198,10 +198,7 @@ function Reviews({ reviews, demo }) {
               </div>
               <p>“{r.text}”</p>
               <b>{r.name}</b>
-              <small>
-                {r.city}
-                {demo ? " · Demo review" : ""}
-              </small>
+              <small>{r.city}</small>
             </article>
           ))}
         </div>
@@ -361,7 +358,7 @@ function Card({ p, categories, wishlist, wish }) {
       <a className="product-image" href={"/products/" + p.slug + "/"}>
         <Image image={p.images[0]} />
         <span className="product-badge">
-          {p.badge || p.demoBadge || (p.newArrival ? "New" : "Aurelia")}
+          {p.badge || (p.newArrival ? "New" : "Aurelia")}
         </span>
         <span className="quick">View product</span>
       </a>
@@ -433,12 +430,6 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
     [aiInput, setAiInput] = useState(""),
     [aiLog, setAiLog] = useState([]);
   useEffect(() => {
-    if (catalog.demo) {
-      const meta = document.createElement("meta");
-      meta.name = "robots";
-      meta.content = "noindex, nofollow";
-      document.head.appendChild(meta);
-    }
     let store;
     try {
       store = window.localStorage;
@@ -546,19 +537,6 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
       }
   }
   function enquire(items) {
-    if (catalog.demo) {
-      const lines = items.map((x) => {
-        const p = products.find((p) => p.id === x.id);
-        if (p.variants.length && !x.variant) return "Choose a variant first.";
-        return p.name + " · " + p.sku + (x.variant ? " · " + x.variant : "");
-      });
-      setNotice(
-        "DEMO ENQUIRY PREVIEW — " +
-          lines.join(" / ") +
-          ". No message was sent. Add the real business number for live enquiries.",
-      );
-      return;
-    }
     try {
       const url = enquiryLink(items, products, number, site);
       window.open(url, "_blank", "noopener,noreferrer");
@@ -774,55 +752,13 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
             ))}
           </div>
         </section>
-        {catalog.demo && (
-          <>
-            <section className="section">
-              <div className="section-title reveal">
-                <div className="eyebrow">Extraordinary gifts</div>
-                <h2>For every beautiful beginning.</h2>
-              </div>
-              <div className="gift-grid">
-                {[
-                  "Birthday",
-                  "Anniversary",
-                  "Milestone",
-                  "Wedding",
-                  "New Beginnings",
-                ].map((name, i) => (
-                  <a
-                    key={name}
-                    className="gift-card reveal"
-                    href="/collections/"
-                    style={{
-                      backgroundImage: "url(" + products[i].images[0].url + ")",
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
-                  >
-                    <span>{name}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-          </>
-        )}
         {homepage.reviews?.length > 0 && (
           <section className="reviews">
             <div className="section-title reveal">
-              <div className="eyebrow light">
-                {catalog.demo
-                  ? "Sample testimonials · demo only"
-                  : "Customer notes"}
-              </div>
+              <div className="eyebrow light">Customer notes</div>
               <h2>People love the experience.</h2>
-              {catalog.demo && (
-                <p>
-                  Original layout preview. These are example reviews, not
-                  verified customer testimonials.
-                </p>
-              )}
             </div>
-            <Reviews reviews={homepage.reviews} demo={catalog.demo} />
+            <Reviews reviews={homepage.reviews} />
           </section>
         )}
         {collections.length > 0 && (
@@ -1300,10 +1236,6 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
                   data.get("occasion") +
                   ".\n\n" +
                   data.get("message");
-                if (catalog.demo)
-                  return setNotice(
-                    "DEMO MESSAGE PREVIEW — " + message + " (not sent)",
-                  );
                 if (!/^[1-9]\d{7,14}$/.test(number || ""))
                   return setNotice("WhatsApp contact is not configured yet.");
                 window.open(
@@ -1549,7 +1481,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
               </div>
             ) : (
               <p className="search-empty">
-                Start typing to search the demo catalogue by name, material or
+                Start typing to search the catalogue by name, material or
                 product code.
               </p>
             )}

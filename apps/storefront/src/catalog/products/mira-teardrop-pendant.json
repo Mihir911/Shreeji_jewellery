@@ -1,0 +1,52 @@
+{
+  "id": "mira-teardrop-pendant",
+  "name": "Mira Teardrop Pendant",
+  "slug": "mira-teardrop-pendant",
+  "sku": "AUR-104",
+  "description": "A teardrop pendant with a modern refined line, created to layer beautifully or shine on its own.",
+  "category": "pendants",
+  "collections": [
+    "mira"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/mira-teardrop-pendant-1.jpg",
+      "alt": "Mira Teardrop Pendant"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/mira-teardrop-pendant-2.jpg",
+      "alt": "Mira Teardrop Pendant — alternate crop"
+    }
+  ],
+  "material": "Yellow Gold",
+  "plating": null,
+  "purity": "14KT",
+  "gemstones": [],
+  "variants": [
+    {
+      "id": "small",
+      "label": "Small"
+    },
+    {
+      "id": "medium",
+      "label": "Medium"
+    },
+    {
+      "id": "large",
+      "label": "Large"
+    }
+  ],
+  "price": 65603,
+  "oldPrice": 73028,
+  "stock": 10,
+  "badge": "New",
+  "published": true,
+  "featured": true,
+  "trending": false,
+  "newArrival": true,
+  "createdAt": "2026-11-10",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

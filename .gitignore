@@ -62,3 +62,7 @@ Desktop.ini
 
 # Archived original references (private local-only)
 /the base/
+
+
+aurelia-admin.env
+aurelia-storefront.env

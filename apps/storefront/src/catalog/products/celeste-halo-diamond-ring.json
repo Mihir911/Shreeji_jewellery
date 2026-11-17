@@ -1,0 +1,52 @@
+{
+  "id": "celeste-halo-diamond-ring",
+  "name": "Celeste Halo Diamond Ring",
+  "slug": "celeste-halo-diamond-ring",
+  "sku": "AUR-101",
+  "description": "A luminous halo-inspired ring with a sculptural profile, designed for proposals, milestones and everyday brilliance.",
+  "category": "rings",
+  "collections": [
+    "celeste"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-1.jpg",
+      "alt": "Celeste Halo Diamond Ring"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-2.jpg",
+      "alt": "Celeste Halo Diamond Ring — alternate crop"
+    }
+  ],
+  "material": "Yellow Gold",
+  "plating": null,
+  "purity": "14KT",
+  "gemstones": [],
+  "variants": [
+    {
+      "id": "small",
+      "label": "Small"
+    },
+    {
+      "id": "medium",
+      "label": "Medium"
+    },
+    {
+      "id": "large",
+      "label": "Large"
+    }
+  ],
+  "price": 52768,
+  "oldPrice": 60440,
+  "stock": 12,
+  "badge": "Bestseller",
+  "published": true,
+  "featured": false,
+  "trending": true,
+  "newArrival": true,
+  "createdAt": "2026-11-13",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

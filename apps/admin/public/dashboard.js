@@ -21,9 +21,6 @@ const PLACEHOLDER =
 const state = {
   config: null,
   token: null,
-  demo: null,
-  view: "git",
-  demoEditable: false,
   git: emptyCatalog(),
   shas: {},
   popup: null,
@@ -86,13 +83,10 @@ function setStatus(text) {
 }
 
 function canEdit() {
-  return Boolean(
-    state.token && !(state.view === "demo" && !state.demoEditable),
-  );
+  return Boolean(state.token);
 }
 
 function activeCatalog() {
-  if (state.view === "demo" && state.demo) return state.demo;
   return state.git;
 }
 
@@ -199,8 +193,6 @@ async function deleteFile(path, message) {
 
 async function loadGit() {
   if (!state.token) {
-    state.view = "demo";
-    state.demoEditable = false;
     syncCategoryOptions();
     render();
     setStatus("Connect GitHub to edit");
@@ -243,28 +235,13 @@ async function loadGit() {
       collections: collectionsFile?.entries || [],
       homepage,
     };
-    const empty =
-      !products.length &&
-      !state.git.categories.length &&
-      !state.git.collections.length &&
-      !homepage.banners.length;
-    if (empty && state.demo) {
-      state.view = "demo";
-      state.demoEditable = true;
-      setStatus("Git is empty · demo preview");
-    } else {
-      state.view = "git";
-      state.demoEditable = false;
-      setStatus("GitHub connected · " + state.config.branch);
-    }
+    setStatus("GitHub connected · " + state.config.branch);
     syncCategoryOptions();
     render();
     $("connectInline").style.display = "none";
   } catch (error) {
     if (error.githubAuth) {
       state.token = null;
-      state.view = "demo";
-      state.demoEditable = false;
       $("connectInline").style.display = "";
       setStatus("GitHub session expired · reconnect");
       toast("GitHub session expired. Connect again.", 4200);
@@ -363,12 +340,6 @@ async function boot() {
     location.href = "/login";
     return;
   }
-  try {
-    const demo = await fetch("/demo-catalog.json");
-    if (demo.ok) state.demo = await demo.json();
-  } catch {}
-  state.view = state.demo ? "demo" : "git";
-  state.demoEditable = false;
   syncCategoryOptions();
   render();
   $("connectInline").style.display = "";
@@ -390,10 +361,7 @@ function tab(key, button) {
 function syncCategoryOptions() {
   const select = $("cat");
   if (!select) return;
-  const source =
-    state.git.categories.length > 0
-      ? state.git.categories
-      : state.demo?.categories || [];
+  const source = state.git.categories;
   const current = select.value;
   const entries = source.length
     ? source
@@ -411,54 +379,87 @@ function syncCategoryOptions() {
     select.value = current;
 }
 
-function prepImage(input) {
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(Error("That file is not a readable image."));
+      image.src = reader.result;
+    };
+    reader.onerror = () => reject(Error("That file could not be read."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function resizedImage(file, maxWidth, maxHeight, quality) {
+  const image = await readImage(file);
+  const scale = Math.min(1, maxWidth / image.width, maxHeight / image.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", quality);
+}
+
+async function uploadCloudinary(file, dataUrl) {
+  if (!state.config?.uploadPreset || !state.config?.cloudName)
+    throw Error("Image uploads are not configured.");
+  setStatus("Uploading image to Cloudinary…");
+  const blob = await (await fetch(dataUrl)).blob();
+  const form = new FormData();
+  form.append("file", blob, file.name.replace(/\.[^.]+$/, "") + ".jpg");
+  form.append("upload_preset", state.config.uploadPreset);
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/" +
+      encodeURIComponent(state.config.cloudName) +
+      "/image/upload",
+    { method: "POST", body: form },
+  );
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error?.message || "Upload failed");
+  return data.secure_url;
+}
+
+async function prepImage(input) {
   const file = input?.files?.[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const image = new Image();
-    image.onload = async () => {
-      try {
-        const scale = Math.min(1, 980 / image.width, 1100 / image.height);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(image.width * scale);
-        canvas.height = Math.round(image.height * scale);
-        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
-        $("previewImg").src = dataUrl;
-        $("preview").style.display = "block";
-        if (state.config.uploadPreset && state.config.cloudName) {
-          setStatus("Uploading image to Cloudinary…");
-          const blob = await (await fetch(dataUrl)).blob();
-          const form = new FormData();
-          form.append("file", blob, file.name.replace(/\.[^.]+$/, "") + ".jpg");
-          form.append("upload_preset", state.config.uploadPreset);
-          const response = await fetch(
-            "https://api.cloudinary.com/v1_1/" +
-              encodeURIComponent(state.config.cloudName) +
-              "/image/upload",
-            { method: "POST", body: form },
-          );
-          const data = await response.json();
-          if (!response.ok) throw Error(data.error?.message || "Upload failed");
-          $("imageUrl").value = data.secure_url;
-          toast("Image uploaded to Cloudinary.");
-          setStatus(state.token ? "GitHub connected · " + state.config.branch : "Connect GitHub to edit");
-        } else {
-          toast(
-            "Preview only. Paste a Cloudinary URL or set CLOUDINARY_UPLOAD_PRESET.",
-            5000,
-          );
-        }
-      } catch (error) {
-        toast(error.message, 5000);
-        setStatus("Image upload failed");
-      }
-    };
-    image.onerror = () => toast("That file is not a readable image.", 4000);
-    image.src = reader.result;
-  };
-  reader.readAsDataURL(file);
+  try {
+    const dataUrl = await resizedImage(file, 980, 1100, 0.8);
+    $("previewImg").src = dataUrl;
+    $("preview").style.display = "block";
+    $("imageUrl").value = await uploadCloudinary(file, dataUrl);
+    toast("Image uploaded to Cloudinary.");
+    setStatus(
+      state.token
+        ? "GitHub connected · " + state.config.branch
+        : "Connect GitHub to edit",
+    );
+  } catch (error) {
+    toast(error.message, 5000);
+    setStatus("Image upload failed");
+  }
+}
+
+async function prepBannerImage(input) {
+  const file = input?.files?.[0];
+  if (!file) return;
+  try {
+    const dataUrl = await resizedImage(file, 1800, 1200, 0.84);
+    $("bPreviewImg").src = dataUrl;
+    $("bPreview").style.display = "block";
+    $("bImage").value = await uploadCloudinary(file, dataUrl);
+    toast("Banner uploaded to Cloudinary.");
+    setStatus(
+      state.token
+        ? "GitHub connected · " + state.config.branch
+        : "Connect GitHub to edit",
+    );
+  } catch (error) {
+    toast(error.message, 5000);
+    setStatus("Image upload failed");
+  }
 }
 
 function resetProductForm() {
@@ -481,7 +482,7 @@ function resetProductForm() {
 }
 
 function editProduct(id) {
-  if (!canEdit()) return toast("Demo preview is read-only.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   const product = state.git.products.find((item) => item.id === String(id));
   if (!product) return;
   $("editId").value = product.id;
@@ -553,7 +554,7 @@ function collectionForSave(name, image) {
 }
 
 async function saveProduct() {
-  if (!canEdit()) return toast("Demo preview is read-only. Reload from GitHub to edit.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   if (!state.token) return connectGitHub();
   const existingId = $("editId").value;
   const existing = existingId
@@ -567,7 +568,7 @@ async function saveProduct() {
   if (!name) return toast("Enter product name");
   if (!Number.isFinite(price) || price <= 0) return toast("Enter a valid price");
   if (!description) return toast("Enter a product description");
-  if (!imageUrl) return toast("Add a Cloudinary image URL");
+  if (!imageUrl) return toast("Upload a product image first.");
   if (!/^https:\/\/res\.cloudinary\.com\//.test(imageUrl))
     return toast("Use a secure Cloudinary image/upload URL", 5000);
 
@@ -659,7 +660,7 @@ async function saveProduct() {
 }
 
 async function removeProduct(id) {
-  if (!canEdit()) return toast("Demo preview is read-only.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   const product = state.git.products.find((item) => item.id === String(id));
   if (!product) return;
   if (!confirm("Remove this product from GitHub?")) return;
@@ -685,7 +686,7 @@ async function saveHomepage(message) {
 }
 
 async function addBanner() {
-  if (!canEdit()) return toast("Demo preview is read-only.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   const title = $("bTitle").value.trim();
   const image = $("bImage").value.trim();
   const link = $("bLink").value.trim() || "#shop";
@@ -695,7 +696,7 @@ async function addBanner() {
       : link === "#collections"
         ? "/collections/"
         : link;
-  if (!title || !image) return toast("Banner heading and image URL required");
+  if (!title || !image) return toast("Banner heading and image required");
   if (!/^https:\/\/res\.cloudinary\.com\//.test(image))
     return toast("Use a secure Cloudinary image/upload URL", 5000);
   if (!/^\/(?:shop\/|collections\/|categories\/)/.test(path))
@@ -720,6 +721,9 @@ async function addBanner() {
     $("bTitle").value = "";
     $("bSubtitle").value = "";
     $("bImage").value = "";
+    $("bFile").value = "";
+    $("bPreview").style.display = "none";
+    $("bPreviewImg").removeAttribute("src");
     await loadGit();
   } catch (error) {
     state.git.homepage.banners = state.git.homepage.banners.filter((item) => item.id !== id);
@@ -729,7 +733,7 @@ async function addBanner() {
 }
 
 async function removeBanner(id) {
-  if (!canEdit()) return toast("Demo preview is read-only.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   if (!confirm("Remove this banner from GitHub?")) return;
   const previous = state.git.homepage.banners;
   state.git.homepage.banners = previous.filter((item) => item.id !== String(id));
@@ -744,7 +748,7 @@ async function removeBanner(id) {
 }
 
 async function addReview() {
-  if (!canEdit()) return toast("Demo preview is read-only.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   const name = $("rName").value.trim();
   const text = $("rText").value.trim();
   if (!name || !text) return toast("Name and review required");
@@ -773,7 +777,7 @@ async function addReview() {
 }
 
 async function removeReview(id) {
-  if (!canEdit()) return toast("Demo preview is read-only.");
+  if (!canEdit()) return toast("Connect GitHub to edit.");
   if (!confirm("Remove this review from GitHub?")) return;
   const previous = state.git.homepage.reviews;
   state.git.homepage.reviews = previous.filter((item) => item.id !== String(id));
@@ -836,25 +840,7 @@ function render() {
     '<div class="empty">This catalogue does not store leads. Customer enquiries open WhatsApp directly, so there is no lead database to display.</div>';
 
   if (!state.token) setStatus("Connect GitHub to edit");
-  else if (state.view === "demo")
-    setStatus(
-      state.demoEditable ? "Git is empty · demo preview" : "Demo preview · read only",
-    );
   else setStatus("GitHub connected · " + state.config.branch);
-}
-
-async function loadDemo() {
-  if (!state.demo) {
-    try {
-      const response = await fetch("/demo-catalog.json");
-      if (response.ok) state.demo = await response.json();
-    } catch {}
-  }
-  if (!state.demo) return toast("Demo catalogue is unavailable.", 4000);
-  state.view = "demo";
-  state.demoEditable = false;
-  render();
-  toast("Demo preview is read-only. Reload from GitHub to edit.", 4200);
 }
 
 function reloadGit() {
@@ -877,7 +863,7 @@ function logout() {
 }
 
 function exportData() {
-  const view = state.view === "demo" ? state.git : activeCatalog();
+  const view = activeCatalog();
   const blob = new Blob([JSON.stringify(view, null, 2)], {
     type: "application/json",
   });
@@ -894,6 +880,7 @@ Object.assign(window, {
   logout,
   tab,
   prepImage,
+  prepBannerImage,
   saveProduct,
   resetProductForm,
   editProduct,
@@ -902,7 +889,6 @@ Object.assign(window, {
   removeBanner,
   addReview,
   removeReview,
-  loadDemo,
   reloadGit,
   exportData,
   connectGitHub,

@@ -24,7 +24,7 @@
     <div class="status" id="syncStatus">Connecting…</div>
   </div>
   <div class="note" id="adminNote">
-    <b>GitHub-backed admin:</b> Add, edit and remove products, banners and reviews here. Saves commit to the repository; the storefront updates after Render deploys. The demo catalogue is a protected preview and is never committed.
+    <b>GitHub-backed admin:</b> Add, edit and remove products, banners and reviews here. Saves commit to the repository; the storefront updates after Render deploys.
     <button class="small" onclick="connectGitHub()" id="connectInline">Connect GitHub</button>
   </div>
   <div class="stats">
@@ -57,8 +57,8 @@
         <label for="collection">Collection</label><input id="collection" placeholder="Celeste" autocomplete="off">
         <label for="stock">Stock</label><input id="stock" type="number" min="0" step="1" value="10" inputmode="numeric">
         <label for="file">Upload Image</label><input id="file" type="file" accept="image/*" onchange="prepImage(this)">
+        <input id="imageUrl" type="hidden">
         <div class="preview" id="preview"><img id="previewImg" alt="Selected product preview"></div>
-        <label for="imageUrl">OR Image URL</label><input id="imageUrl" placeholder="https://res.cloudinary.com/…" autocomplete="off">
         <label for="desc">Description</label><textarea id="desc"></textarea>
         <button class="btn full" onclick="saveProduct()" id="saveProductBtn">Save Product</button>
         <button class="btn full" style="background:#6d2632;color:white" onclick="resetProductForm()">Clear Form</button>
@@ -79,7 +79,9 @@
         <label for="bSubtitle">Subtitle</label><textarea id="bSubtitle"></textarea>
         <label for="bCta">CTA Text</label><input id="bCta" value="Explore" autocomplete="off">
         <label for="bLink">CTA Link</label><input id="bLink" value="#shop" autocomplete="off">
-        <label for="bImage">Image URL</label><input id="bImage" placeholder="https://res.cloudinary.com/…" autocomplete="off">
+        <label for="bFile">Upload Image</label><input id="bFile" type="file" accept="image/*" onchange="prepBannerImage(this)">
+        <input id="bImage" type="hidden">
+        <div class="preview" id="bPreview"><img id="bPreviewImg" alt="Selected banner preview"></div>
         <button class="btn full" onclick="addBanner()">Add Banner</button>
       </div>
       <div class="panel">
@@ -123,10 +125,9 @@
       </div>
       <div class="panel">
         <h3>Catalogue Tools</h3>
-        <button class="btn full" onclick="loadDemo()">View Demo Catalogue</button>
         <button class="btn full" onclick="reloadGit()">Reload from GitHub</button>
         <button class="btn full" style="background:#6d2632;color:white" onclick="exportData()">Export JSON Backup</button>
-        <div class="note">Demo products, prices and reviews are labelled examples. They never overwrite Git catalogue files.</div>
+        <div class="note">Every change is validated and committed to the repository.</div>
       </div>
     </div>
   </section>

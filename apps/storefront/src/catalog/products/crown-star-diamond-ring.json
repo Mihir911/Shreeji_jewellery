@@ -1,0 +1,39 @@
+{
+  "id": "crown-star-diamond-ring",
+  "name": "Crown Star Diamond Ring",
+  "slug": "crown-star-diamond-ring",
+  "sku": "AUR-111",
+  "description": "A high-brilliance ring inspired by star geometry, with a refined setting that catches light from every angle.",
+  "category": "rings",
+  "collections": [
+    "crown-star"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+      "alt": "Crown Star Diamond Ring"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+      "alt": "Crown Star Diamond Ring — alternate crop"
+    }
+  ],
+  "material": "Rose Gold",
+  "plating": null,
+  "purity": "18KT",
+  "gemstones": [],
+  "variants": [],
+  "price": 108186,
+  "oldPrice": 124872,
+  "stock": 6,
+  "badge": "Premium",
+  "published": true,
+  "featured": false,
+  "trending": true,
+  "newArrival": false,
+  "createdAt": "2026-11-03",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

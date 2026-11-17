@@ -1,0 +1,39 @@
+{
+  "id": "aekta-diamond-bangle",
+  "name": "Aekta Diamond Bangle",
+  "slug": "aekta-diamond-bangle",
+  "sku": "AUR-109",
+  "description": "A polished bangle with a modern diamond-inspired pattern, balanced for festive and formal styling.",
+  "category": "bangles",
+  "collections": [
+    "aekta"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aekta-diamond-bangle-1.jpg",
+      "alt": "Aekta Diamond Bangle"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aekta-diamond-bangle-2.jpg",
+      "alt": "Aekta Diamond Bangle — alternate crop"
+    }
+  ],
+  "material": "Rose Gold",
+  "plating": null,
+  "purity": "14KT",
+  "gemstones": [],
+  "variants": [],
+  "price": 164408,
+  "oldPrice": 181220,
+  "stock": 4,
+  "badge": "Collection",
+  "published": true,
+  "featured": true,
+  "trending": true,
+  "newArrival": false,
+  "createdAt": "2026-11-05",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

@@ -1,8 +1,81 @@
 {
-  "banners": [],
+  "banners": [
+    {
+      "id": "banner-1",
+      "title": "A love story, set in light.",
+      "eyebrow": "THE BRIDAL EDIT",
+      "subtitle": "Discover statement diamonds and warm gold tones created for forever moments.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/banners/banner-1.jpg",
+        "alt": "A love story, set in light."
+      },
+      "cta": "Explore Bridal",
+      "path": "/collections/",
+      "published": true
+    },
+    {
+      "id": "banner-2",
+      "title": "Made for now. Kept for always.",
+      "eyebrow": "NEW ICONS",
+      "subtitle": "Modern rings, earrings and necklaces with refined silhouettes and effortless brilliance.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/banners/banner-2.jpg",
+        "alt": "Made for now. Kept for always."
+      },
+      "cta": "Shop New Arrivals",
+      "path": "/shop/",
+      "published": true
+    },
+    {
+      "id": "banner-3",
+      "title": "Beautiful beginnings deserve beautiful things.",
+      "eyebrow": "GIFTING",
+      "subtitle": "Thoughtful jewellery picks for birthdays, anniversaries, milestones and new chapters.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/banners/banner-3.jpg",
+        "alt": "Beautiful beginnings deserve beautiful things."
+      },
+      "cta": "Discover Gifts",
+      "path": "/collections/",
+      "published": true
+    }
+  ],
   "editorial": {
-    "title": "Made to be remembered.",
-    "description": "Discover jewellery, save your favourites and talk to us about the details.",
-    "image": null
-  }
+    "title": "Diamonds that become part of your story.",
+    "description": "Signature edits built around modern romance, everyday radiance and celebration.",
+    "image": {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+      "alt": "Aurelia editorial jewellery"
+    }
+  },
+  "reviews": [
+    {
+      "id": "review-1",
+      "name": "Riya Patel",
+      "city": "Ahmedabad",
+      "text": "The website made it very easy to compare designs. The collection felt premium and the WhatsApp assistance was quick and helpful.",
+      "rating": 5
+    },
+    {
+      "id": "review-2",
+      "name": "Meera Shah",
+      "city": "Surat",
+      "text": "I loved the presentation and smooth shopping experience. The jewellery looked beautiful and the checkout flow was simple.",
+      "rating": 5
+    },
+    {
+      "id": "review-3",
+      "name": "Kavya Mehta",
+      "city": "Mumbai",
+      "text": "The AI stylist helped me shortlist a gift within my budget. Very polished experience from browsing to enquiry.",
+      "rating": 5
+    },
+    {
+      "id": "review-4",
+      "name": "Nisha Desai",
+      "city": "Vadodara",
+      "text": "Fast, clean and mobile-friendly. Product images and collections are very easy to browse.",
+      "rating": 5
+    }
+  ]
 }

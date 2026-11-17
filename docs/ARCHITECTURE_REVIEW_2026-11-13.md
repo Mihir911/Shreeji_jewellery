@@ -96,7 +96,7 @@ Drafts may omit images but must retain valid structural fields and references. A
 
 categories.json and collections.json each contain an entries list with immutable id, name, unique slug, description, optional Cloudinary image with alt, and published boolean. homepage.json contains published banners (id, eyebrow, title, subtitle, image+alt, internal allowlisted CTA path and label), editorial content, and ordered section selections. Use one explicit section ordering strategy, not flags and conflicting hand-maintained product arrays. Flags select product sections; optional stable category/collection order lists control their ordering.
 
-No price/discount/rating/stock migration is automatically trusted. Preserve all 12 legacy records in the archive; prepare unpublished migrations only after identity/SKU decisions, leaving unverified price null and removing unsupported specifications/claims. Genuine public catalogue cannot be completed from current demo data alone.
+No price/discount/rating/stock migration is automatically trusted. Preserve all 12 legacy records in the archive; prepare unpublished migrations only after identity/SKU decisions, leaving unverified price null and removing unsupported specifications/claims. Owner confirmation remains required for unsupported claims in the archived sample data.
 
 Stable filenames avoid Decap renames on title edits: folder collection uses an explicit ID identifier; slug is a separate field. Categories/collections/homepage use file collections and relation widgets. Shared rules, widget constraints and pre-save validation must match, with integration fixtures asserting field names/defaults/required status. Client validation improves feedback; build validation is authoritative because direct Git edits bypass the CMS. CMS preview renders an unsaved entry in the protected admin; never build public draft routes.
 
@@ -159,7 +159,7 @@ Owner edits -> Cloudinary upload/select -> CMS validation -> direct JSON commit 
 | Admin static-assets Worker | Root install; admin bundle plus hosting guard; only admin assets | apps/admin/**, contract/** if preview imports it, root lock/config |
 | OAuth Worker | Root install; independent Worker build/test/deploy | infra/github-oauth-worker/**, root lock/config |
 
-Use provider native Git integration and watch paths when supported [S11/S12]; otherwise explicit path-filtered CI jobs with separately scoped deployment secrets. Pin Node/tool versions. The existing workspace has no Git remote/main branch; verify/create only after approval. Do not configure full-repository static uploads. A catalogue commit must demonstrably rebuild storefront even though its JSON is below src/catalog. Root dependency changes may correctly rebuild all apps. Account-wide build queues can still delay deployment.
+Use provider native Git integration and watch paths when supported [S11/S12]; otherwise explicit path-filtered CI jobs with separately scoped deployment secrets. Pin Node/tool versions. The existing workspace has no Git remote/main branch; verify/create only after approval. Do not configure full-repository static uploads. A catalogue commit must verifiably rebuild storefront even though its JSON is below src/catalog. Root dependency changes may correctly rebuild all apps. Account-wide build queues can still delay deployment.
 
 Direct publishing means an invalid commit can land on main; build checks preserve last good site but cannot prevent the commit itself. Do not force PR requirements that defeat the locked owner workflow. Schema validation in CMS reduces errors; CI reports them. Owner resolves/reverts the bad commit or fixes via CMS; avoid force-pushing and do not overwrite conflicting edits. Use one editing tab, refresh before retry, preserve unsaved text separately, and inspect current Git version on conflicts.
 
@@ -208,7 +208,7 @@ No exact monthly total without catalogue/image traffic, build frequency, domains
 - ADR-05: Separate admin with Access plus guarded static hosting chosen to address provider-origin bypass. Additional hosting logic is justified security scope, not a business backend.
 - ADR-06: Vite build-time React rendering provisionally chosen over SPA-only and Next export. Approval accepts responsibility for static-output/hydration tests.
 - ADR-07: Cloudinary integration selected; no Git image fallback. Separate login and backup remain necessary.
-- ADR-08: Unverified demo claims remain unpublished; no fabricated SKU, prices or specifications. Genuine content confirmation is a launch dependency.
+- ADR-08: Owner-approved migration publishes inherited sample content; unsupported claims and genuine content confirmation remain launch dependencies.
 
 ## 13. Committee review before implementation
 
@@ -216,7 +216,7 @@ Evidence refers to source findings in agent.md or sources below. Each row is a d
 
 | Perspective / issue | Evidence | Severity | Impact | Recommendation | Trade-off | Owner decision |
 |---|---|---|---|---|---|---|
-| Principal architect: Git CMS suitability and scale | 12 demos; no live inventory need; S1/S2 | Medium | Full rebuilds and Git conflicts at high update rates | Accept for one editor; measure build/index growth | Simplicity vs immediate content changes | Approve baseline |
+| Principal architect: Git CMS suitability and scale | 12 sample records; no live inventory need; S1/S2 | Medium | Full rebuilds and Git conflicts at high update rates | Accept for one editor; measure build/index growth | Simplicity vs immediate content changes | Approve baseline |
 | Senior React engineer: modal-only routes and global state | route/openProductViewer in legacy file | High | Unshareable products and stale cart copies | Static React routes, ID-based browser state | More build/render testing | Approve rendering choice |
 | Frontend architect: draft leakage | Raw source imports would include unpublished JSON | High | Drafts visible in bundles despite hidden UI | Separate validated public projection before bundling | Extra generation step | No, required boundary |
 | UI/UX designer: accessibility and preserved brand | CSS audit; clickable images; hidden reveal/hover controls | Medium | Keyboard/mobile users lose controls/content | Preserve visual tokens; semantic links/focus/native cursor | Minor interaction differences | No, documented usability fix |
@@ -227,7 +227,7 @@ Evidence refers to source findings in agent.md or sources below. Each row is a d
 | Performance engineer: images/bundle size | 1200–1800px remote image URLs; whole catalogue globals | Medium | Slow mobile loads and large search payloads | Responsive Cloudinary, lazy below-fold, partition when measured | Image transforms consume quota | No initial change decision |
 | QA engineer: owner-only claim unproved | No running auth/deploy; S3/S16/S17 | Critical | Public provider/preview bypass or wrong-user token | Browser + HTTP tests for all hosts, expiry/revocation/CSRF | Requires real staging accounts | Approve later setup separately |
 | DevOps engineer: build failure and trigger independence | No Git/CI; S8/S11/S12/S13 | High | Commits never go live or rebuild every app | Explicit watch paths, retained successful deployment, tested rollback | Provider quotas/queues remain | Approve provider direction |
-| Business analyst: unsupported claims | Demo prices/stock/reviews/payment/leads in source | High | Misleading customers and missed enquiries | Owner-confirmed catalogue; WhatsApp only; remove unsupported claims | Initial public catalogue may be empty | Supply genuine business data |
+| Business analyst: unsupported claims | Inherited sample prices/stock/reviews/payment/leads in source | High | Misleading customers and missed enquiries | Owner-confirmed catalogue; WhatsApp only; remove unsupported claims | Initial public catalogue may be empty | Supply genuine business data |
 | Product manager: publication expectations | CMS commit precedes build | High | Owner tells customer product is live too early | Label save vs deployment distinctly; show build links | Minutes of delay | Accept workflow |
 | Operations specialist: backup/recovery/vendor costs | Browser-only data; Git doesn't include Cloudinary originals; S7–S10 | High | Account lockout/deleted media stops operations | Independent backups, recovery codes, restore drill and quota monitoring | Ongoing owner tasks | Agree backup/budget policy |
 | Devil's advocate: gateway is not token revocation | S4; Decap token must reach browser | High | Stolen token works outside protected UI; repo writers bypass OAuth | Minimise repo writers, revoke grant, audit code/deploy privileges; reconsider App if risk unacceptable | Standard backend cannot enforce content-path-only tokens | Explicit acceptance of residual scope |
@@ -247,7 +247,7 @@ No test in this list is passed by documentation. External workflow tests remain 
 
 ## 15. Pending decisions and approval boundary
 
-Approve or amend: (1) Vite + build-time React rendering; (2) standard Decap with project-only owner GitHub identity/private repository; (3) Cloudflare Pages storefront + Access-protected guarded admin static host + separate hardened OAuth Worker; (4) Cloudinary and unpublished migration of unverified demos.
+Approve or amend: (1) Vite + build-time React rendering; (2) standard Decap with project-only owner GitHub identity/private repository; (3) Cloudflare Pages storefront + Access-protected guarded admin static host + separate hardened OAuth Worker; (4) Cloudinary and owner-approved migration of archived sample content.
 
 Before real deployment collect only nonsecret identifiers: repository/branch, owner numeric GitHub ID and verified Access email, public/admin/auth domains, Cloudinary cloud name/public API key, verified business WhatsApp number and genuine catalogue content. Secrets are entered directly into provider secret controls after separately approved application setup. Agree backup interval, asset retention and budget threshold. Clarify whether any draft imagery needs confidentiality beyond unlisted public Cloudinary URLs.
 

@@ -1,0 +1,52 @@
+{
+  "id": "elara-solitaire-ring",
+  "name": "Elara Solitaire Ring",
+  "slug": "elara-solitaire-ring",
+  "sku": "AUR-107",
+  "description": "A timeless solitaire-inspired ring with a graceful band designed around a radiant centre stone.",
+  "category": "rings",
+  "collections": [
+    "promise"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+      "alt": "Elara Solitaire Ring"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-2.jpg",
+      "alt": "Elara Solitaire Ring — alternate crop"
+    }
+  ],
+  "material": "Rose Gold",
+  "plating": null,
+  "purity": "18KT",
+  "gemstones": [],
+  "variants": [
+    {
+      "id": "small",
+      "label": "Small"
+    },
+    {
+      "id": "medium",
+      "label": "Medium"
+    },
+    {
+      "id": "large",
+      "label": "Large"
+    }
+  ],
+  "price": 94065,
+  "oldPrice": 102657,
+  "stock": 7,
+  "badge": "Engagement",
+  "published": true,
+  "featured": true,
+  "trending": true,
+  "newArrival": true,
+  "createdAt": "2026-11-07",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

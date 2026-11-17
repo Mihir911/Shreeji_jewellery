@@ -1,0 +1,52 @@
+{
+  "id": "amara-mangalsutra",
+  "name": "Amara Mangalsutra",
+  "slug": "amara-mangalsutra",
+  "sku": "AUR-110",
+  "description": "A contemporary mangalsutra that brings together traditional black-bead cues and a clean modern pendant.",
+  "category": "mangalsutra",
+  "collections": [
+    "amara"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-1.jpg",
+      "alt": "Amara Mangalsutra"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-2.jpg",
+      "alt": "Amara Mangalsutra — alternate crop"
+    }
+  ],
+  "material": "Yellow Gold",
+  "plating": null,
+  "purity": "14KT",
+  "gemstones": [],
+  "variants": [
+    {
+      "id": "small",
+      "label": "Small"
+    },
+    {
+      "id": "medium",
+      "label": "Medium"
+    },
+    {
+      "id": "large",
+      "label": "Large"
+    }
+  ],
+  "price": 49936,
+  "oldPrice": 50745,
+  "stock": 9,
+  "badge": "Bestseller",
+  "published": true,
+  "featured": true,
+  "trending": false,
+  "newArrival": false,
+  "createdAt": "2026-11-04",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

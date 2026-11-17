@@ -68,11 +68,11 @@ CMS_REPO=<owner/private-repository>
 CMS_BRANCH=main
 CLOUDINARY_CLOUD_NAME=<public cloud name>
 CLOUDINARY_API_KEY=<Cloudinary public API key>
-CLOUDINARY_UPLOAD_PRESET=<optional unsigned upload preset>
+CLOUDINARY_UPLOAD_PRESET=<unsigned upload preset>
 STORE_WHATSAPP_NUMBER=<verified international number, digits only>
 ```
 
-`ADMIN_PASSWORD`, `SESSION_SECRET`, the GitHub OAuth secret and the GitHub client ID/secret are secrets. Enter them in Render's environment/secret UI; never commit them. The Cloudinary API key is the public browser key used by the media library, not the API secret. `CLOUDINARY_UPLOAD_PRESET` is optional and enables unsigned browser uploads from the dashboard; without it, paste a Cloudinary URL. `STORE_WHATSAPP_NUMBER` is optional and only populates the dashboard's read-only settings display.
+`ADMIN_PASSWORD`, `SESSION_SECRET`, the GitHub OAuth secret and the GitHub client ID/secret are secrets. Enter them in Render's environment/secret UI; never commit them. The Cloudinary API key is the public browser key used by the media library, not the API secret. `CLOUDINARY_UPLOAD_PRESET` is required for automatic dashboard image uploads; without it, uploads are unavailable. Restrict the preset to image formats, a reasonable size limit and the `aurelia/catalogue` asset folder. `STORE_WHATSAPP_NUMBER` is optional and only populates the dashboard's read-only settings display.
 
 `ADMIN_ORIGIN`, `CMS_ADMIN_ORIGIN` and the GitHub OAuth callback must use the same admin hostname:
 
@@ -124,7 +124,7 @@ Then verify in a browser:
 - The admin URL asks for the password.
 - A wrong password is rejected.
 - The correct password opens the custom dashboard.
-- The dashboard hides SKU/ID inputs, loads the demo catalogue without a GitHub token, and shows a connect action for Git-backed editing.
+- The dashboard hides SKU/ID and image URL fields, loads the Git catalogue after GitHub connection, and shows a connect action when no token is present.
 - `/cms` remains protected and accepts the same session if advanced Decap editing is retained.
 - The storefront `/admin` URL remains 404.
 - The admin is unreachable through any alternate hostname that is not `ADMIN_ORIGIN`.
@@ -136,7 +136,7 @@ Then verify in a browser:
 
 - This admin uses an application password gate, not Cloudflare Access. The gate is rate-limited to five failures per IP per 15 minutes and sessions are signed, `HttpOnly`, `Secure`, `SameSite=Lax` cookies. Changing `ADMIN_PASSWORD` invalidates existing sessions because the session proof includes it. Rotating `SESSION_SECRET` also signs everyone out.
 - The password is stored only in Render's secret environment. It is not in Git, HTML, browser bundles or docs.
-- `CLOUDINARY_UPLOAD_PRESET` is an unsigned browser preset and therefore public. Restrict its allowed formats, maximum size and upload folder in Cloudinary, and rotate it if abused. Leave it unset to require pasted Cloudinary URLs.
+- `CLOUDINARY_UPLOAD_PRESET` is an unsigned browser preset and therefore public. Restrict its allowed formats, maximum size and upload folder in Cloudinary, and rotate it if abused. Leave it unset to disable dashboard image uploads.
 - A password-only gate is weaker than an identity-aware proxy with MFA. Use a long, unique password and keep the repository private.
 - Render free web services spin down. The first admin request after idle can take a while. Use a paid instance for reliable CMS sessions if needed.
 - Preview deployments for the admin are denied unless their hostname exactly equals `ADMIN_ORIGIN`; use the production admin URL for CMS work. Disable admin previews if Render creates them automatically.

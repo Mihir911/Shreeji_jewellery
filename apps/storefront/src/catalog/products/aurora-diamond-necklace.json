@@ -1,0 +1,39 @@
+{
+  "id": "aurora-diamond-necklace",
+  "name": "Aurora Diamond Necklace",
+  "slug": "aurora-diamond-necklace",
+  "sku": "AUR-105",
+  "description": "A statement necklace with elegant rhythm and luminous detailing for weddings, receptions and landmark celebrations.",
+  "category": "necklaces",
+  "collections": [
+    "aurora"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aurora-diamond-necklace-1.jpg",
+      "alt": "Aurora Diamond Necklace"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aurora-diamond-necklace-2.jpg",
+      "alt": "Aurora Diamond Necklace — alternate crop"
+    }
+  ],
+  "material": "Yellow Gold",
+  "plating": null,
+  "purity": "18KT",
+  "gemstones": [],
+  "variants": [],
+  "price": 180131,
+  "oldPrice": 192536,
+  "stock": 5,
+  "badge": "Icon",
+  "published": true,
+  "featured": true,
+  "trending": true,
+  "newArrival": true,
+  "createdAt": "2026-11-09",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}

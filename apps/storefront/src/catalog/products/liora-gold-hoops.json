@@ -1,0 +1,39 @@
+{
+  "id": "liora-gold-hoops",
+  "name": "Liora Gold Hoops",
+  "slug": "liora-gold-hoops",
+  "sku": "AUR-106",
+  "description": "Polished hoops with a soft architectural curve and lightweight construction for all-day wear.",
+  "category": "earrings",
+  "collections": [
+    "everyday"
+  ],
+  "images": [
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/liora-gold-hoops-1.jpg",
+      "alt": "Liora Gold Hoops"
+    },
+    {
+      "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/liora-gold-hoops-2.jpg",
+      "alt": "Liora Gold Hoops — alternate crop"
+    }
+  ],
+  "material": "Yellow Gold",
+  "plating": null,
+  "purity": "14KT",
+  "gemstones": [],
+  "variants": [],
+  "price": 45519,
+  "oldPrice": 50884,
+  "stock": 22,
+  "badge": "Most Loved",
+  "published": true,
+  "featured": true,
+  "trending": false,
+  "newArrival": true,
+  "createdAt": "2026-11-08",
+  "seo": {
+    "title": null,
+    "description": null
+  }
+}
