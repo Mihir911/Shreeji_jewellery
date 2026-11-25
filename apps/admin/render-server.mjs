@@ -16,8 +16,8 @@ const brandAsset = (name) => {
     return "";
   }
 };
-const BRAND_LOGO = brandAsset("shreeji-logo.png");
-const BRAND_TEXT = brandAsset("shreeji-text.png");
+const BRAND_LOGO = brandAsset("shreeji-logo-light.png");
+const BRAND_TEXT = brandAsset("shreeji-text-light.png");
 const encoder = new TextEncoder();
 const SESSION_COOKIE = "__Host-aurelia_session";
 const STATE_COOKIE = "__Host-aurelia-state";
@@ -329,7 +329,7 @@ function loginPage(error = "", next = "/") {
 <title>Shreeji Jewellers Admin Dashboard</title>
 <style>
 :root{--bg:#0f0c08;--panel:#17130e;--cream:#f4ecde;--gold:#cba55d;--muted:#a99b87;--line:#3c3021;--wine:#6d2632}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#2e1d0d,#0d0a07 43%);color:var(--cream);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.login{position:fixed;inset:0;z-index:100;background:#0d0a07;display:grid;place-items:center}.loginbox{width:min(440px,92vw);background:#17120d;border:1px solid #5c4528;padding:40px;border-radius:24px;text-align:center;box-shadow:0 35px 100px #0008}.brand{display:flex;align-items:center;justify-content:center;gap:10px}.brand img.brand-mark{width:38px;height:38px;object-fit:contain}.brand img.brand-wordmark{width:150px;height:auto}h1,h2,h3{font-family:Georgia,serif;font-weight:400}.loginbox h1{font-size:48px;margin:18px 0 8px}.muted{color:var(--muted)}input,textarea,select{width:100%;background:#0f0c08;color:white;border:1px solid #4b3a25;padding:12px;border-radius:9px;outline:0}.btn{border:0;background:linear-gradient(135deg,#e0c278,#a6742b);color:#181006;padding:12px 16px;border-radius:8px;font-weight:700}.full{width:100%;margin-top:12px}.error{padding:11px 12px;border:1px solid #8f3f4d;background:#6d263222;color:#f0c8cf;border-radius:9px;font-size:12px;line-height:1.5;margin:0 0 14px}.foot{display:block;margin-top:12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#2e1d0d,#0d0a07 43%);color:var(--cream);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.login{position:fixed;inset:0;z-index:100;background:#0d0a07;display:grid;place-items:center}.loginbox{width:min(440px,92vw);background:#17120d;border:1px solid #5c4528;padding:40px;border-radius:24px;text-align:center;box-shadow:0 35px 100px #0008}.brand{display:flex;align-items:center;justify-content:center;gap:10px}.brand img.brand-mark{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(203,165,93,.2))}.brand img.brand-wordmark{width:160px;height:auto;filter:drop-shadow(0 0 8px rgba(203,165,93,.2))}h1,h2,h3{font-family:Georgia,serif;font-weight:400}.loginbox h1{font-size:48px;margin:18px 0 8px}.muted{color:var(--muted)}input,textarea,select{width:100%;background:#0f0c08;color:white;border:1px solid #4b3a25;padding:12px;border-radius:9px;outline:0}.btn{border:0;background:linear-gradient(135deg,#e0c278,#a6742b);color:#181006;padding:12px 16px;border-radius:8px;font-weight:700}.full{width:100%;margin-top:12px}.error{padding:11px 12px;border:1px solid #8f3f4d;background:#6d263222;color:#f0c8cf;border-radius:9px;font-size:12px;line-height:1.5;margin:0 0 14px}.foot{display:block;margin-top:12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
 </style>
 </head>
 <body>

@@ -46,6 +46,37 @@ const price = (p) =>
         style: "currency",
         currency: "INR",
       }).format(p.price);
+const SHOP_ADDRESSES = [
+  {
+    branch: "Gadhada branch",
+    lines: ["Shreeji Jewellers", "Juni Kapad Bazar", "Gadhada (SN)"],
+  },
+  {
+    branch: "Surat branch",
+    lines: [
+      "G-4, Gopinath Complex",
+      "Beside Axis Bank",
+      "Singanpor Char Rasta, Ved Road",
+      "Surat",
+    ],
+  },
+];
+function AddressCards({ dark = false }) {
+  return (
+    <div className={dark ? "address-cards dark" : "address-cards"}>
+      {SHOP_ADDRESSES.map(({ branch, lines }) => (
+        <address className="address-card" key={branch}>
+          <span className="address-branch">{branch}</span>
+          <span className="address-lines">
+            {lines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </span>
+        </address>
+      ))}
+    </div>
+  );
+}
 function Hero({ banners }) {
   const [index, setIndex] = useState(0);
   const imgRef = useRef(null);
@@ -1276,6 +1307,19 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
             </form>
           </div>
         </section>
+        <section className="section visit-section reveal">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Our branches</div>
+              <h2>Find us in Gadhada and Surat.</h2>
+            </div>
+            <p>
+              Two places to see the collection in person and discuss what you
+              have in mind.
+            </p>
+          </div>
+          <AddressCards />
+        </section>
       </>
     );
   else
@@ -1297,7 +1341,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
       >
         <div className="loader-inner">
           <div className="loader-logo">
-            <img className="logo-img" src="/brand/shreeji-text.png" alt="Shreeji Jewellers" />
+            <img className="loader-img" src="/brand/shreeji-text-light.png" alt="Shreeji Jewellers" />
           </div>
           <div className="loader-line" />
         </div>
@@ -1536,6 +1580,10 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
             </button>
             <p>Purchasing enquiries through WhatsApp.</p>
           </div>
+        </div>
+        <div className="footer-visit">
+          <h3>Visit us</h3>
+          <AddressCards dark />
         </div>
         <div className="footer-bottom">
           <span>© 2026 Shreeji Jewellers</span>
