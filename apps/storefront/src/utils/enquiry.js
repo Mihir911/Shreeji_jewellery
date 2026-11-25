@@ -37,7 +37,7 @@ export function productLink(product, site) {
 export function productEnquiryLink(product, number, site, variant) {
   return whatsappLink(
     number,
-    "Hi Aurelia, I would like to know more about " +
+    "Hi Shreeji Jewellers, I would like to know more about " +
       product.name +
       (variant ? " (" + variant + ")" : "") +
       ".\n" +

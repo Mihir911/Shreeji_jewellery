@@ -54,7 +54,7 @@ for (const route of routes) {
     p?.seo.title ||
     p?.name ||
     {
-      "/": "Aurelia — Jewellery discovery",
+      "/": "Shreeji Jewellers — Jewellery discovery",
       "/shop/": "Shop jewellery",
       "/404/": "Page not found",
     }[route] ||
@@ -62,7 +62,7 @@ for (const route of routes) {
   const desc =
     p?.seo.description ||
     p?.description ||
-    "Discover Aurelia jewellery and enquire directly through WhatsApp.";
+    "Discover Shreeji Jewellers jewellery and enquire directly through WhatsApp.";
   const url = new URL(route, env.VITE_SITE_URL).href;
   const data = p
     ? {
@@ -76,7 +76,7 @@ for (const route of routes) {
     : null;
   const meta = `<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:type" content="${p ? "product" : "website"}">${p ? '<meta property="og:image" content="' + esc(p.images[0].url) + '">' : ""}${["/wishlist/", "/enquiry/", "/404/"].includes(route) ? '<meta name="robots" content="noindex">' : ""}${data ? '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>" : ""}`;
   const html = shell
-    .replace(/<title>.*?<\/title>/, `<title>${esc(title)} | Aurelia</title>`)
+    .replace(/<title>.*?<\/title>/, `<title>${esc(title)} | Shreeji Jewellers</title>`)
     .replace("</head>", meta + "</head>")
     .replace(
       '<div id="root"></div>',

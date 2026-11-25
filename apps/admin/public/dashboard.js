@@ -15,7 +15,7 @@ const DEFAULT_CATEGORY_NAMES = [
 const PLACEHOLDER =
   "data:image/svg+xml," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="98" height="128"><rect width="98" height="128" fill="#2b2115"/><text x="49" y="70" text-anchor="middle" font-family="Georgia" font-size="11" fill="#cba55d">AURELIA</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="98" height="128"><rect width="98" height="128" fill="#2b2115"/><text x="49" y="70" text-anchor="middle" font-family="Georgia" font-size="11" fill="#cba55d">SHREEJI</text></svg>',
   );
 
 const state = {
@@ -706,7 +706,7 @@ async function addBanner() {
   state.git.homepage.banners.push({
     id,
     title,
-    eyebrow: $("bEyebrow").value.trim() || "AURELIA",
+    eyebrow: $("bEyebrow").value.trim() || "SHREEJI JEWELLERS",
     subtitle: $("bSubtitle").value.trim() || title,
     image: { url: image, alt: title },
     cta: $("bCta").value.trim() || "Explore",
@@ -869,7 +869,7 @@ function exportData() {
   });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "aurelia-catalogue-backup.json";
+  link.download = "shreeji-catalogue-backup.json";
   link.click();
   URL.revokeObjectURL(link.href);
 }

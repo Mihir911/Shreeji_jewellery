@@ -84,7 +84,7 @@ function Hero({ banners }) {
     return (
       <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow light">AURELIA • JEWELLERY DISCOVERY</div>
+          <div className="eyebrow light">SHREEJI JEWELLERS • JEWELLERY DISCOVERY</div>
           <h1>
             Made for now.
             <br />
@@ -225,7 +225,7 @@ function Reviews({ reviews }) {
 const PLACEHOLDER_IMG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f9f1de"/><stop offset="1" stop-color="#d3b178"/></linearGradient></defs><rect width="100%" height="100%" fill="#efe4d2"/><circle cx="450" cy="450" r="250" fill="url(#g)" opacity=".18"/><path d="M250 360 L380 220 H520 L650 360 L450 650 Z" fill="url(#g)" stroke="#b4873f" stroke-width="16"/><path d="M380 220 L450 360 L520 220 M250 360 L450 650 L650 360 M250 360 H650" fill="none" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" opacity=".95"/><text x="50%" y="775" text-anchor="middle" font-family="Georgia" font-size="56" fill="#7c6340">Aurelia Fine Jewellery</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f9f1de"/><stop offset="1" stop-color="#d3b178"/></linearGradient></defs><rect width="100%" height="100%" fill="#efe4d2"/><circle cx="450" cy="450" r="250" fill="url(#g)" opacity=".18"/><path d="M250 360 L380 220 H520 L650 360 L450 650 Z" fill="url(#g)" stroke="#b4873f" stroke-width="16"/><path d="M380 220 L450 360 L520 220 M250 360 L450 650 L650 360 M250 360 H650" fill="none" stroke="#fff7e9" stroke-width="12" stroke-linecap="round" opacity=".95"/><text x="50%" y="775" text-anchor="middle" font-family="Georgia" font-size="56" fill="#7c6340">Shreeji Jewellers</text></svg>`,
   );
 export function Image({ image, eager = false, className, imgRef }) {
   const responsive = (w) =>
@@ -358,7 +358,7 @@ function Card({ p, categories, wishlist, wish }) {
       <a className="product-image" href={"/products/" + p.slug + "/"}>
         <Image image={p.images[0]} />
         <span className="product-badge">
-          {p.badge || (p.newArrival ? "New" : "Aurelia")}
+          {p.badge || (p.newArrival ? "New" : "Shreeji")}
         </span>
         <span className="quick">View product</span>
       </a>
@@ -620,7 +620,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
         site,
         product.variants.find((v) => v.id === variant)?.label,
       )) ||
-    whatsappLink(number, "Hi Aurelia, I need help choosing jewellery.") ||
+    whatsappLink(number, "Hi Shreeji Jewellers, I need help choosing jewellery.") ||
     "/contact/";
   const category = categories.find(
     (c) => path === "/categories/" + c.slug + "/",
@@ -733,7 +733,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
         )}
         <section className="section alt">
           <div className="section-title reveal">
-            <div className="eyebrow">The Aurelia experience</div>
+            <div className="eyebrow">The Shreeji Jewellers experience</div>
             <h2>A little help, beautifully done.</h2>
           </div>
           <div className="promise-grid reveal">
@@ -1176,7 +1176,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
               <div className="eyebrow">A modern jewellery house</div>
               <h2>Precision, warmth and everyday elegance.</h2>
               <p>
-                Aurelia brings together contemporary silhouettes, thoughtful
+                Shreeji Jewellers brings together contemporary silhouettes, thoughtful
                 detailing and a considered jewellery discovery experience.
               </p>
               <p>{homepage.editorial.description}</p>
@@ -1232,7 +1232,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
                 e.preventDefault();
                 const data = new FormData(e.currentTarget);
                 const message =
-                  "Hello Aurelia! I would like help with " +
+                  "Hello Shreeji Jewellers! I would like help with " +
                   data.get("occasion") +
                   ".\n\n" +
                   data.get("message");
@@ -1297,7 +1297,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
       >
         <div className="loader-inner">
           <div className="loader-logo">
-            AUREL<i>IA</i>
+            <img className="logo-img" src="/brand/shreeji-text.png" alt="Shreeji Jewellers" />
           </div>
           <div className="loader-line" />
         </div>
@@ -1309,7 +1309,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
         <div className="marquee">
           {[0, 1].map((i) => (
             <React.Fragment key={i}>
-              <span>Aurelia fine jewellery</span>
+              <span>Shreeji Jewellers fine jewellery</span>
               <span>Discover your next treasured piece</span>
               <span>Save your favourites</span>
               <span>WhatsApp styling enquiries</span>
@@ -1319,6 +1319,9 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
       </div>
       <header className={"header" + (scrolled ? " scrolled" : "")}>
         <nav className="nav" aria-label="Main">
+          <a className="nav-logo" href="/" aria-label="Shreeji Jewellers home">
+            <img src="/brand/shreeji-logo.png" alt="Shreeji Jewellers logo" />
+          </a>
           {[
             ["/", "Home"],
             ["/shop/", "Shop"],
@@ -1345,7 +1348,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
           })}
         </nav>
         <a className="logo" href="/">
-          AUREL<i>IA</i>
+          <img className="logo-img" src="/brand/shreeji-text.png" alt="Shreeji Jewellers" />
         </a>
         <div className="header-actions">
           <button
@@ -1383,7 +1386,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
       >
         <div className="mobile-menu-head">
           <a className="logo" href="/" onClick={() => setMenu(false)}>
-            AUREL<i>IA</i>
+            <img className="logo-img" src="/brand/shreeji-text.png" alt="Shreeji Jewellers" />
           </a>
           <button
             className="iconbtn"
@@ -1504,7 +1507,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
         <div className="footer-grid">
           <div>
             <a className="logo" href="/">
-              AUREL<i>IA</i>
+              <img className="logo-img" src="/brand/shreeji-text.png" alt="Shreeji Jewellers" />
             </a>
             <p>Jewellery to discover. Details to discuss.</p>
           </div>
@@ -1535,7 +1538,7 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Aurelia Fine Jewellery</span>
+          <span>© 2026 Shreeji Jewellers</span>
           <span>Discover · Save · Enquire</span>
         </div>
       </footer>
@@ -1561,10 +1564,10 @@ export default function App({ catalog, path = "/", site = "", number = "" }) {
         <div
           className="ai-box on"
           role="dialog"
-          aria-label="Aurelia AI Stylist"
+          aria-label="Shreeji AI Stylist"
         >
           <div className="ai-head">
-            <b>Aurelia AI Stylist</b>
+            <b>Shreeji AI Stylist</b>
             <button
               className="iconbtn"
               type="button"
