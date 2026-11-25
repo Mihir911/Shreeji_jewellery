@@ -55,8 +55,8 @@
         <label for="cat">Category</label><select id="cat"><option>Rings</option><option>Earrings</option><option>Necklaces</option><option>Bracelets</option><option>Pendants</option><option>Bangles</option><option>Mangalsutra</option></select>
         <label for="price">Price ₹</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal">
         <label for="oldPrice">Old Price ₹</label><input id="oldPrice" type="number" min="0" step="0.01" inputmode="decimal">
-        <label for="metal">Metal</label><select id="metal"><option>Yellow Gold</option><option>Rose Gold</option><option>White Gold</option></select>
-        <label for="purity">Purity</label><select id="purity"><option>14KT</option><option>18KT</option><option>22KT</option></select>
+        <label for="metal">Metal</label><input id="metal" list="metal-options" maxlength="100" placeholder="Choose or type your own" autocomplete="off"><datalist id="metal-options"><option value="Yellow Gold"></option><option value="Rose Gold"></option><option value="White Gold"></option><option value="Platinum"></option><option value="Silver"></option><option value="Sterling Silver"></option></datalist>
+        <label for="purity">Purity</label><input id="purity" maxlength="100" placeholder="e.g. 14KT, 18KT, 916" autocomplete="off">
         <label for="badge">Badge / Tag</label><input id="badge" placeholder="New / Bestseller / Featured" autocomplete="off">
         <label for="collection">Collection</label><input id="collection" placeholder="Celeste" autocomplete="off">
         <label for="stock">Stock</label><input id="stock" type="number" min="0" step="1" value="10" inputmode="numeric">

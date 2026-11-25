@@ -476,8 +476,8 @@ function resetProductForm() {
   $("preview").style.display = "none";
   $("previewImg").removeAttribute("src");
   $("productFormTitle").textContent = "Add Product";
-  $("metal").value = "Yellow Gold";
-  $("purity").value = "14KT";
+  $("metal").value = "";
+  $("purity").value = "";
   syncCategoryOptions();
 }
 
@@ -497,8 +497,8 @@ function editProduct(id) {
   $("cat").value = product.category || "";
   $("price").value = product.price ?? "";
   $("oldPrice").value = product.oldPrice ?? "";
-  $("metal").value = product.material || "Yellow Gold";
-  $("purity").value = product.purity || "14KT";
+  $("metal").value = product.material || "";
+  $("purity").value = product.purity || "";
   $("badge").value = product.badge || "";
   $("collection").value =
     state.git.collections.find((c) => c.id === product.collections?.[0])?.name ||
@@ -594,9 +594,9 @@ async function saveProduct() {
     category: categoryId,
     collections: collectionResult.collection ? [collectionResult.collection.id] : [],
     images: imageUrl ? [{ url: imageUrl, alt: name }] : [],
-    material: $("metal").value || null,
+    material: $("metal").value.trim() || null,
     plating: existing?.plating ?? null,
-    purity: $("purity").value || null,
+    purity: $("purity").value.trim() || null,
     gemstones: existing?.gemstones ?? [],
     variants: existing?.variants ?? [],
     price,
