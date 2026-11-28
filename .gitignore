@@ -4,10 +4,13 @@ node_modules/
 # Local environment and secrets
 .env
 .env.*
+*.env
 !.env.example
 .dev.vars
 .dev.vars.*
+.npmrc
 .npmrc.local
+!.npmrc.example
 .git-credentials
 .netrc
 *.pem
@@ -28,6 +31,9 @@ dist/
 build/
 coverage/
 *.tsbuildinfo
+server/public/client/
+server/public/admin/
+server/preview/catalog.json
 
 # Logs
 *.log
@@ -63,9 +69,14 @@ Desktop.ini
 # Archived original references (private local-only)
 /the base/
 
+/oldBase/
 
-aurelia-admin.env
-aurelia-storefront.env
-
-
+/oldBase/the base/
 /logo/
+oldBase/logo/
+docs/screenshots/
+oldBase/docs/screenshots/
+aurelia-admin.env
+oldBase/aurelia-admin.env
+aurelia-storefront.env
+oldBase/aurelia-storefront.env

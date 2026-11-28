@@ -1,27 +1,32 @@
 {
   "name": "aurelia-platform",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "scripts": {
-    "dev": "npm run dev -w @aurelia/storefront",
-    "build": "npm run build:storefront && npm run build:admin",
-    "build:storefront": "npm run build -w @aurelia/storefront",
-    "build:admin": "npm run build -w @aurelia/admin",
-    "test": "node --test tests/*.test.mjs",
-    "start:admin": "node apps/admin/render-server.mjs"
-  },
   "engines": {
     "node": ">=22.12"
   },
-  "devDependencies": {
-    "@playwright/test": "1.65.0",
-    "prettier": "3.10.1"
+  "workspaces": [
+    "client",
+    "server",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client,admin -c magenta,cyan,yellow \"npm:dev:server\" \"npm:dev:client\" \"npm:dev:admin\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "dev:admin": "npm run dev -w admin",
+    "start": "npm run start -w server",
+    "start:client": "npm run start -w client",
+    "start:admin": "npm run start -w admin",
+    "build": "npm run build -w client && npm run build -w admin",
+    "build:client": "npm run build -w client",
+    "build:admin": "npm run build -w admin",
+    "migrate": "npm run migrate -w server",
+    "preview:snapshot": "npm run preview:snapshot -w server",
+    "test": "npm run test -w server"
   },
-  "overrides": {
-    "trim": "0.0.3"
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
