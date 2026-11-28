@@ -282,10 +282,23 @@ export function createApp(config, options = {}) {
     message: { error: "Too many attempts. Please wait 15 minutes." },
   });
 
+  function normalizedOrigin(value) {
+    try {
+      return new URL(String(value || "")).origin;
+    } catch {
+      return "";
+    }
+  }
+
+  const configuredOrigins = new Set(config.allowedOrigins.map(normalizedOrigin));
+
   function originAllowed(req) {
     if (config.allowAnyOrigin) return true;
-    const origin = String(req.get("origin") || "");
-    return Boolean(origin) && config.allowedOrigins.includes(origin);
+    const origin = normalizedOrigin(req.get("origin"));
+    if (!origin) return false;
+    if (configuredOrigins.has(origin)) return true;
+    const requestOrigin = normalizedOrigin(`${req.protocol}://${req.get("host") || ""}`);
+    return Boolean(requestOrigin) && origin === requestOrigin;
   }
 
   app.use("/api", (req, res, next) => {

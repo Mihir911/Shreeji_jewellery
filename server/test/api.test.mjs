@@ -144,6 +144,37 @@ test("local ALLOW_ANY_ORIGIN reaches authentication for unknown origins", async 
   });
 });
 
+test("production accepts the deployed site's own origin even with stale ALLOWED_ORIGINS", async () => {
+  const config = appConfig({
+    NODE_ENV: "production",
+    PUBLIC_ORIGIN: "https://shreeji-jewellers-r171.onrender.com",
+    ALLOWED_ORIGINS: "https://stale.example",
+    TRUST_PROXY: "true",
+  });
+  const app = createApp(config, { getDb: async () => memoryDb(), previewOnly: true });
+  await withServer(app, async (port) => {
+    const headers = {
+      Host: "shreeji-jewellers-r171.onrender.com",
+      "X-Forwarded-Proto": "https",
+    };
+    const own = await request(port, "POST", "/api/login", {
+      headers: { ...headers, Origin: "https://shreeji-jewellers-r171.onrender.com" },
+      body: { password: "wrong" },
+    });
+    const withPath = await request(port, "POST", "/api/login", {
+      headers: { ...headers, Origin: "https://shreeji-jewellers-r171.onrender.com/admin" },
+      body: { password: "wrong" },
+    });
+    const foreign = await request(port, "POST", "/api/login", {
+      headers: { ...headers, Origin: "https://evil.example" },
+      body: { password: "wrong" },
+    });
+    assert.equal(own.status, 401);
+    assert.equal(withPath.status, 401);
+    assert.equal(foreign.status, 403);
+  });
+});
+
 test("production host gate covers admin pages and admin APIs", async () => {
   const config = appConfig({
     NODE_ENV: "production",

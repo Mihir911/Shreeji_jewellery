@@ -38,6 +38,7 @@ function parseBoolean(value, fallback = false) {
 function parseTrustProxy(value) {
   const raw = String(value ?? "").trim();
   if (!raw || /^(false|off|no|0)$/i.test(raw)) return false;
+  if (/^(true|yes|on)$/i.test(raw)) return 1;
   if (/^\d+$/.test(raw)) return Number(raw);
   return raw;
 }

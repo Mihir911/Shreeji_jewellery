@@ -127,6 +127,11 @@ test("ALLOWED_ORIGINS rejects malformed entries", () => {
   );
 });
 
+test("TRUST_PROXY accepts boolean words as one trusted hop", () => {
+  assert.equal(readConfig({ TRUST_PROXY: "true" }).trustProxy, 1);
+  assert.equal(readConfig({ TRUST_PROXY: "on" }).trustProxy, 1);
+});
+
 test("ALLOW_ANY_ORIGIN is local-only", () => {
   const development = readConfig({
     PUBLIC_ORIGIN: "http://localhost:4000",
