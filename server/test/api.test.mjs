@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import bcrypt from "bcryptjs";
 import { createApp } from "../src/app.js";
-import { readConfig } from "../src/config.js";
+import { readConfig } from "../src/config/index.js";
 
 const passwordHash = bcrypt.hashSync("correct-password", 4);
 const allowedOrigin = "http://localhost:5174";
@@ -149,13 +149,11 @@ test("production accepts the deployed site's own origin even with stale ALLOWED_
     NODE_ENV: "production",
     PUBLIC_ORIGIN: "https://shreeji-jewellers-r171.onrender.com",
     ALLOWED_ORIGINS: "https://stale.example",
-    TRUST_PROXY: "true",
   });
   const app = createApp(config, { getDb: async () => memoryDb(), previewOnly: true });
   await withServer(app, async (port) => {
     const headers = {
       Host: "shreeji-jewellers-r171.onrender.com",
-      "X-Forwarded-Proto": "https",
     };
     const own = await request(port, "POST", "/api/login", {
       headers: { ...headers, Origin: "https://shreeji-jewellers-r171.onrender.com" },
@@ -285,40 +283,86 @@ test("validation errors return 422 and database failures return 503", async () =
   });
 });
 
-test("admin form accepts same-origin POST without Origin when CSRF is valid", async () => {
+test("API errors use the application/problem+json envelope", async () => {
   const app = createApp(appConfig(), {
     getDb: async () => memoryDb(),
     previewOnly: true,
   });
   await withServer(app, async (port) => {
-    const page = await request(port, "GET", "/admin/login");
-    const token = page.body.match(/name="csrf" value="([^"]+)"/)?.[1];
-    assert.ok(token);
-    const formHeaders = { "Content-Type": "application/x-www-form-urlencoded" };
-    const withoutCsrf = await request(port, "POST", "/admin/login", {
-      headers: formHeaders,
-      raw: new URLSearchParams({ password: "wrong", next: "/admin/" }).toString(),
+    const response = await request(port, "POST", "/api/login", {
+      headers: { Origin: "https://evil.example" },
+      body: { password: "wrong" },
     });
-    const withCsrf = await request(port, "POST", "/admin/login", {
-      headers: formHeaders,
-      raw: new URLSearchParams({
-        password: "wrong",
-        next: "/admin/",
-        csrf: token,
-      }).toString(),
+    assert.equal(response.status, 403);
+    assert.match(String(response.headers["content-type"]), /application\/problem\+json/);
+    const body = JSON.parse(response.body);
+    assert.equal(body.type, "about:blank");
+    assert.equal(body.status, 403);
+    assert.equal(body.code, "ORIGIN_NOT_PERMITTED");
+    assert.equal(body.detail, "Request origin is not permitted.");
+    assert.equal(body.error, body.detail);
+  });
+});
+
+test("POST /admin/login no longer renders an HTML error page", async () => {
+  const app = createApp(appConfig(), {
+    getDb: async () => memoryDb(),
+    previewOnly: true,
+  });
+  await withServer(app, async (port) => {
+    const response = await request(port, "POST", "/admin/login", {
+      headers: { Origin: allowedOrigin },
+      body: { password: "wrong" },
     });
-    const success = await request(port, "POST", "/admin/login", {
-      headers: formHeaders,
-      raw: new URLSearchParams({
-        password: "correct-password",
-        next: "/admin/",
-        csrf: token,
-      }).toString(),
+    assert.equal(response.status, 404);
+    assert.match(String(response.headers["content-type"]), /application\/problem\+json/);
+    assert.equal(JSON.parse(response.body).code, "ROUTE_NOT_FOUND");
+    assert.doesNotMatch(response.body, /<html/i);
+  });
+});
+
+test("public catalogue and config contracts remain available", async () => {
+  const app = createApp(
+    appConfig({
+      CLOUDINARY_CLOUD_NAME: "dowxzfye6",
+      CLOUDINARY_UPLOAD_PRESET: "demo-upload-preset",
+    }),
+    {
+      getDb: async () => memoryDb(),
+      previewOnly: true,
+    },
+  );
+  await withServer(app, async (port) => {
+    const catalogue = await request(port, "GET", "/api/catalogue");
+    assert.equal(catalogue.status, 200);
+    const body = JSON.parse(catalogue.body);
+    assert.ok(Array.isArray(body.products));
+    assert.ok(body.products.length > 0);
+    assert.ok(body.products.every((product) => product.published));
+
+    const config = await request(port, "GET", "/api/public-config");
+    assert.equal(config.status, 200);
+    const publicConfig = JSON.parse(config.body);
+    assert.equal(publicConfig.cloudName, "dowxzfye6");
+    assert.ok(!("uploadPreset" in publicConfig));
+  });
+});
+
+test("GET /admin/logout redirects after ending the session", async () => {
+  const app = createApp(appConfig(), {
+    getDb: async () => memoryDb(),
+    previewOnly: true,
+  });
+  await withServer(app, async (port) => {
+    const cookie = await signIn(port);
+    const response = await request(port, "GET", "/admin/logout", {
+      headers: { Cookie: cookie },
     });
-    assert.equal(withoutCsrf.status, 403);
-    assert.equal(withCsrf.status, 401);
-    assert.match(withCsrf.body, /Incorrect password/);
-    assert.equal(success.status, 302);
-    assert.equal(success.headers.location, "/admin/");
+    assert.equal(response.status, 302);
+    assert.match(String(response.headers.location || ""), /\/admin\/login/);
+    const session = await request(port, "GET", "/api/session", {
+      headers: { Cookie: cookie },
+    });
+    assert.equal(JSON.parse(session.body).authenticated, false);
   });
 });

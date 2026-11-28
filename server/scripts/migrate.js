@@ -1,9 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readConfig } from "../src/config.js";
-import { getDb, closeMongo, hasMongo } from "../src/mongo.js";
-import { validateCatalogInput, replaceCatalogue } from "../src/catalog.js";
+import { loadEnvFiles } from "../src/config/env.js";
+import { readConfig } from "../src/config/index.js";
+import { getDb, closeMongo, hasMongo } from "../src/infrastructure/mongo.js";
+import { validateCatalog } from "../src/validation/catalogue.schema.js";
+import { replaceCatalogue } from "../src/models/catalogue.repository.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const catalogDir = path.resolve(here, "../../oldBase/apps/storefront/src/catalog");
@@ -13,6 +15,7 @@ async function readJson(file) {
 }
 
 async function migrate() {
+  loadEnvFiles();
   const config = readConfig();
   if (!hasMongo(config)) throw Error("MONGODB_URI is required for migration.");
   const productDir = path.join(catalogDir, "products");
@@ -30,7 +33,7 @@ async function migrate() {
     collections: collectionsFile.entries || [],
     homepage,
   };
-  const catalog = validateCatalogInput(raw, config.cloudName);
+  const catalog = validateCatalog(raw, config.cloudName || undefined);
   await replaceCatalogue(await getDb(config), catalog);
   console.log(
     `Migrated ${catalog.products.length} products, ${catalog.categories.length} categories, ${catalog.collections.length} collections and ${catalog.homepage.banners.length} banners.`,

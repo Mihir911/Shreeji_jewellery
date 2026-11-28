@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseHttpOrigin, readConfig } from "../src/config.js";
-import { sanitizeNext } from "../src/auth.js";
-import { projectPublished, validateCatalog } from "../src/schema.js";
-import { readPreviewCatalog } from "../src/catalog.js";
+import { parseHttpOrigin, readConfig } from "../src/config/index.js";
+import { sanitizeNext } from "../src/utils/sanitize-next.js";
+import { projectPublished, validateCatalog } from "../src/validation/catalogue.schema.js";
+import { readPreviewCatalog } from "../src/models/catalogue.repository.js";
 
 const cloud = "testcloud";
 const image = {

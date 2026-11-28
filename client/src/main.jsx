@@ -1,33 +1,18 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
-import "./style.css";
-
-const emptyCatalog = {
-  products: [],
-  categories: [],
-  collections: [],
-  homepage: { banners: [], editorial: { title: "", description: "", image: null }, reviews: [] },
-};
+import App from "./app/App.jsx";
+import "./styles/index.css";
+import emptyCatalog from "./data/emptyCatalog.js";
+import { loadStorefrontData } from "./data/catalogueApi.js";
 
 async function boot() {
-  let catalog = emptyCatalog;
-  let config = {};
-  try {
-    const [catalogResponse, configResponse] = await Promise.all([
-      fetch("/api/catalogue", { headers: { Accept: "application/json" } }),
-      fetch("/api/public-config", { headers: { Accept: "application/json" } }),
-    ]);
-    if (catalogResponse.ok) catalog = await catalogResponse.json();
-    if (configResponse.ok) config = await configResponse.json();
-  } catch {
-    config = {};
-  }
+  const { catalog, config, apiError } = await loadStorefrontData(emptyCatalog);
   const props = {
     catalog,
     path: location.pathname,
     site: config.siteUrl || window.location.origin,
     number: config.whatsapp || "",
+    apiError,
   };
   createRoot(document.getElementById("root")).render(<App {...props} />);
 }

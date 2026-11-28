@@ -1,8 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readConfig } from "../src/config.js";
-import { validateCatalog } from "../src/schema.js";
+import { loadEnvFiles } from "../src/config/env.js";
+import { readConfig } from "../src/config/index.js";
+import { validateCatalog } from "../src/validation/catalogue.schema.js";
 
 const serverDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -27,6 +28,7 @@ for (const file of productFiles)
 const categories = await readJson("categories.json");
 const collections = await readJson("collections.json");
 const homepage = await readJson("homepage.json");
+loadEnvFiles();
 const config = readConfig();
 const catalog = validateCatalog(
   {
