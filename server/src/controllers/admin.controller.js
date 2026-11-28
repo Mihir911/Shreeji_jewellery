@@ -18,6 +18,7 @@ export function createAdminController(authController, adminDir) {
         "Admin build is missing.",
         req,
       );
+    res.set("Cache-Control", "no-store");
     res.sendFile(index);
   }
 

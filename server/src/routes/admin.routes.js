@@ -5,6 +5,7 @@ export function createAdminRouter(adminController, adminDir, adminPublicDir, gua
   const router = express.Router();
   const noStore = (res) => res.set("Cache-Control", "no-store");
 
+  router.get("/index.html", (req, res) => res.redirect("/admin/"));
   router.use(
     express.static(adminPublicDir, {
       index: false,
@@ -12,8 +13,6 @@ export function createAdminRouter(adminController, adminDir, adminPublicDir, gua
       fallthrough: true,
     }),
   );
-  router.get("/logout", asyncRoute(adminController.logoutPage));
-  router.use(guard);
   router.use(
     express.static(adminDir, {
       index: false,
@@ -22,6 +21,8 @@ export function createAdminRouter(adminController, adminDir, adminPublicDir, gua
       setHeaders: noStore,
     }),
   );
+  router.get("/logout", asyncRoute(adminController.logoutPage));
+  router.use(guard);
   router.get(/^\/.*$/, adminController.spa);
 
   return router;

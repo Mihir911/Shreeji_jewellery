@@ -1,4 +1,7 @@
 import http from "node:http";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { once } from "node:events";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -365,4 +368,46 @@ test("GET /admin/logout redirects after ending the session", async () => {
     });
     assert.equal(JSON.parse(session.body).authenticated, false);
   });
+});
+
+test("admin build assets stay public while the shell remains guarded", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "aurelia-admin-"));
+  const adminDir = path.join(root, "build");
+  const adminPublicDir = path.join(root, "public");
+  await fs.mkdir(path.join(adminDir, "assets"), { recursive: true });
+  await fs.mkdir(adminPublicDir, { recursive: true });
+  await fs.writeFile(path.join(adminDir, "assets", "app.css"), "body{}");
+  await fs.writeFile(path.join(adminDir, "index.html"), "<html>admin</html>");
+
+  try {
+    const app = createApp(appConfig(), {
+      getDb: async () => memoryDb(),
+      previewOnly: true,
+      adminDir,
+      adminPublicDir,
+    });
+    await withServer(app, async (port) => {
+      const asset = await request(port, "GET", "/admin/assets/app.css");
+      assert.equal(asset.status, 200);
+      assert.match(String(asset.headers["content-type"]), /text\/css/);
+
+      const shell = await request(port, "GET", "/admin/index.html");
+      assert.equal(shell.status, 302);
+      assert.equal(shell.headers.location, "/admin/");
+
+      const guarded = await request(port, "GET", "/admin/");
+      assert.equal(guarded.status, 302);
+      assert.match(String(guarded.headers.location || ""), /\/admin\/login/);
+
+      const cookie = await signIn(port);
+      const authedShell = await request(port, "GET", "/admin/", {
+        headers: { Cookie: cookie },
+      });
+      assert.equal(authedShell.status, 200);
+      assert.match(String(authedShell.headers["content-type"]), /text\/html/);
+      assert.equal(authedShell.headers["cache-control"], "no-store");
+    });
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
 });
