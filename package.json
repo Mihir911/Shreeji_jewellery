@@ -19,9 +19,9 @@
     "start": "npm run start -w server",
     "start:client": "npm run start -w client",
     "start:admin": "npm run start -w admin",
-    "build": "npm run build -w client && npm run build -w admin",
-    "build:client": "npm run build -w client",
-    "build:admin": "npm run build -w admin",
+    "build": "npm ci --include=dev && npm run build:client && npm run build:admin",
+    "build:client": "npm run build:workspace -w client",
+    "build:admin": "npm run build:workspace -w admin",
     "migrate": "npm run migrate -w server",
     "preview:snapshot": "npm run preview:snapshot -w server",
     "test": "npm run test -w server"
