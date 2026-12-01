@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "build": "npm ci --include=dev",
+    "build": "echo \"No build step required for @aurelia/server\"",
     "start": "node src/server.js",
     "migrate": "node scripts/migrate.js",
     "preview:snapshot": "node scripts/preview-snapshot.js",
