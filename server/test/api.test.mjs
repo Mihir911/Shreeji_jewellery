@@ -16,6 +16,8 @@ function memoryCollection() {
   const sessions = new Map();
   return {
     createIndex: async () => {},
+    listIndexes: () => ({ toArray: async () => [] }),
+    dropIndex: async () => {},
     insertOne: async (doc) => sessions.set(doc.tokenHash, doc),
     findOne: async (query) => {
       const doc = sessions.get(query.tokenHash);
@@ -266,9 +268,9 @@ test("validation errors return 422 and database failures return 503", async () =
     const cookie = await signIn(port);
     const invalid = await request(port, "POST", "/api/admin/catalogue", {
       headers: { Origin: allowedOrigin, Cookie: cookie },
-      body: { products: [] },
+      body: { revision: 0, products: [] },
     });
-    const unavailable = await request(port, "POST", "/api/admin/catalogue", {
+    const revisionMissing = await request(port, "POST", "/api/admin/catalogue", {
       headers: { Origin: allowedOrigin, Cookie: cookie },
       body: {
         products: [],
@@ -281,7 +283,22 @@ test("validation errors return 422 and database failures return 503", async () =
         },
       },
     });
+    const unavailable = await request(port, "POST", "/api/admin/catalogue", {
+      headers: { Origin: allowedOrigin, Cookie: cookie },
+      body: {
+        revision: 0,
+        products: [],
+        categories: [],
+        collections: [],
+        homepage: {
+          banners: [],
+          editorial: { title: "Title", description: "Description", image: null },
+          reviews: [],
+        },
+      },
+    });
     assert.equal(invalid.status, 422);
+    assert.equal(revisionMissing.status, 428);
     assert.equal(unavailable.status, 503);
   });
 });
@@ -338,6 +355,9 @@ test("public catalogue and config contracts remain available", async () => {
   await withServer(app, async (port) => {
     const catalogue = await request(port, "GET", "/api/catalogue");
     assert.equal(catalogue.status, 200);
+    assert.equal(catalogue.headers["cache-control"], "no-store");
+    assert.match(String(catalogue.headers.vary), /Cookie/);
+    assert.match(String(catalogue.headers.vary), /Origin/);
     const body = JSON.parse(catalogue.body);
     assert.ok(Array.isArray(body.products));
     assert.ok(body.products.length > 0);
@@ -351,18 +371,27 @@ test("public catalogue and config contracts remain available", async () => {
   });
 });
 
-test("GET /admin/logout redirects after ending the session", async () => {
+test("POST /api/logout ends the session and GET logout does not mutate it", async () => {
   const app = createApp(appConfig(), {
     getDb: async () => memoryDb(),
     previewOnly: true,
   });
   await withServer(app, async (port) => {
     const cookie = await signIn(port);
-    const response = await request(port, "GET", "/admin/logout", {
+    const wrongMethod = await request(port, "GET", "/admin/logout", {
       headers: { Cookie: cookie },
     });
-    assert.equal(response.status, 302);
-    assert.match(String(response.headers.location || ""), /\/admin\/login/);
+    assert.equal(wrongMethod.status, 405);
+    const stillSignedIn = await request(port, "GET", "/api/session", {
+      headers: { Cookie: cookie },
+    });
+    assert.equal(JSON.parse(stillSignedIn.body).authenticated, true);
+
+    const response = await request(port, "POST", "/api/logout", {
+      headers: { Origin: allowedOrigin, Cookie: cookie },
+    });
+    assert.equal(response.status, 200);
+    assert.match(String(response.headers["set-cookie"]?.[0] || ""), /Expires=/i);
     const session = await request(port, "GET", "/api/session", {
       headers: { Cookie: cookie },
     });

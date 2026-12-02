@@ -5,6 +5,7 @@ export const emptyCatalog = {
   products: [],
   categories: [],
   collections: [],
+  revision: 0,
   homepage: {
     banners: [],
     editorial: {
@@ -21,14 +22,19 @@ export const emptyProductForm = {
   name: "",
   cat: "",
   price: "",
+  priceOnEnquiry: false,
   oldPrice: "",
   metal: "",
   weight: "",
   purity: "",
   badge: "",
-  collection: "",
+  collections: [],
   stock: "10",
-  imageUrl: "",
+  images: [],
+  published: true,
+  featured: false,
+  trending: false,
+  newArrival: false,
   desc: "",
 };
 
@@ -39,6 +45,7 @@ export const emptyBannerForm = {
   bCta: "Explore",
   bLink: "#shop",
   bImage: "",
+  bPublished: true,
 };
 
 export const emptyReviewForm = { rName: "", rCity: "", rRating: "5", rText: "" };
@@ -51,6 +58,8 @@ export const PLACEHOLDER =
 
 export const TABS = [
   ["products", "Products"],
+  ["categories", "Categories"],
+  ["collections", "Collections"],
   ["banners", "Banners"],
   ["reviews", "Reviews"],
   ["leads", "Leads"],

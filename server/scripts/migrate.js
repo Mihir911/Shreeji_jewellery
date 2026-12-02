@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { loadEnvFiles } from "../src/config/env.js";
 import { readConfig } from "../src/config/index.js";
 import { getDb, closeMongo, hasMongo } from "../src/infrastructure/mongo.js";
-import { validateCatalog } from "../src/validation/catalogue.schema.js";
-import { replaceCatalogue } from "../src/models/catalogue.repository.js";
+import { validateCatalog } from "../src/validation/catalogueSchema.js";
+import { replaceCatalogue } from "../src/models/catalogueRepository.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const catalogDir = path.resolve(here, "../../oldBase/apps/storefront/src/catalog");

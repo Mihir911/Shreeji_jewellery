@@ -1,27 +1,17 @@
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { getDb } from "./infrastructure/mongo.js";
-import { createAuth } from "./services/auth.service.js";
-import { createCatalogueService } from "./services/catalogue.service.js";
-import { createSessionModel } from "./models/session.model.js";
-import { createCatalogueModel } from "./models/catalogue.model.js";
-import { createAuthController } from "./controllers/auth.controller.js";
-import { createCatalogueController } from "./controllers/catalogue.controller.js";
-import { createConfigController } from "./controllers/config.controller.js";
-import { createAdminController } from "./controllers/admin.controller.js";
-import { createHealthController } from "./controllers/health.controller.js";
-import { createSiteController } from "./controllers/site.controller.js";
-import { createAdminRouter } from "./routes/admin.routes.js";
-import { createApiRouter } from "./routes/api.routes.js";
-import { createMetaRouter } from "./routes/meta.routes.js";
-import { createWebRouter } from "./routes/web.routes.js";
-import { createAdminPageGuard, createRequireAdmin } from "./middleware/session.middleware.js";
-import { createHostGate } from "./middleware/host.middleware.js";
-import { createOriginGate } from "./middleware/origin.middleware.js";
-import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js";
+import { createAdminRouter } from "./routes/adminRoutes.js";
+import apiRouter from "./routes/apiRoutes.js";
+import metaRouter from "./routes/metaRoutes.js";
+import { createWebRouter } from "./routes/webRoutes.js";
+import { hostGate } from "./middleware/hostMiddleware.js";
+import { originGate } from "./middleware/originMiddleware.js";
+import { errorHandler, notFoundHandler } from "./middleware/errorMiddleware.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -33,26 +23,26 @@ export function createApp(config, options = {}) {
     options.adminPublicDir || path.resolve(here, "../../admin/public");
   const db = options.getDb || (() => getDb(config));
   const previewOnly = options.previewOnly ?? config.previewOnly;
+  const logger = options.logger || console;
 
-  const sessionModel = createSessionModel(db);
-  const catalogueModel = createCatalogueModel(db);
-  const auth = createAuth(config, sessionModel);
-  const catalogue = createCatalogueService(catalogueModel, {
+  app.locals.runtime = {
+    config,
+    logger,
+    getDb: db,
     previewOnly,
-    cloudName: config.cloudName,
-  });
-
-  const authController = createAuthController(auth, config);
-  const catalogueController = createCatalogueController(catalogue);
-  const configController = createConfigController(config);
-  const adminController = createAdminController(authController, adminDir);
-  const healthController = createHealthController(config, previewOnly);
-  const siteController = createSiteController(config, catalogue, clientDir);
-  const requireAdmin = createRequireAdmin(auth);
-  const adminPageGuard = createAdminPageGuard(auth);
+    previewFile: options.previewFile,
+    clientDir,
+    adminDir,
+  };
 
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
+  app.use((req, res, next) => {
+    const requestId = crypto.randomUUID();
+    res.locals.requestId = requestId;
+    res.set("X-Request-Id", requestId);
+    next();
+  });
   app.use(
     helmet({
       crossOriginEmbedderPolicy: false,
@@ -68,37 +58,36 @@ export function createApp(config, options = {}) {
           imgSrc: ["'self'", "data:", "https://res.cloudinary.com"],
           connectSrc: ["'self'", "https://api.cloudinary.com"],
           fontSrc: ["'self'"],
+          upgradeInsecureRequests: config.nodeEnv === "production" ? [] : null,
         },
       },
     }),
   );
   app.use((req, res, next) => {
     res.set("Referrer-Policy", "no-referrer");
-    if (req.path.startsWith("/admin")) res.set("Cache-Control", "no-store");
+    if (req.path.startsWith("/admin")) {
+      res.set("Cache-Control", "no-store");
+      res.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    if (req.path.startsWith("/api")) {
+      res.set("Cache-Control", "no-store");
+      res.set("Vary", "Cookie, Origin");
+    }
     next();
   });
+  app.use(cookieParser());
+  app.use(hostGate);
+  app.use("/api", originGate);
   app.use(express.json({ limit: "2mb" }));
   app.use(express.urlencoded({ extended: false, limit: "16kb" }));
-  app.use(cookieParser());
-  app.use(createHostGate(config));
-  app.use("/api", createOriginGate(config));
 
-  app.use(
-    "/api",
-    createApiRouter({
-      authController,
-      catalogueController,
-      configController,
-      healthController,
-      requireAdmin,
-    }),
-  );
-  app.use(createMetaRouter(siteController));
+  app.use("/api", apiRouter);
+  app.use(metaRouter);
   app.use(
     "/admin",
-    createAdminRouter(adminController, adminDir, adminPublicDir, adminPageGuard),
+    createAdminRouter(adminDir, adminPublicDir),
   );
-  app.use(createWebRouter(siteController, clientDir, config));
+  app.use(createWebRouter(clientDir, config));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

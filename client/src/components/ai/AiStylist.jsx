@@ -1,7 +1,9 @@
 import React from "react";
 import { AI_PLACEHOLDER } from "../../app/constants.js";
+import { useFocusTrap } from "../../hooks/useFocusTrap.js";
 
 function AiStylist({ ai, setAi, aiLog, aiInput, setAiInput, askAI }) {
+  const dialogRef = useFocusTrap(ai, "input");
   return (
     <>
       <button
@@ -11,20 +13,22 @@ function AiStylist({ ai, setAi, aiLog, aiInput, setAiInput, askAI }) {
         onClick={() => setAi(!ai)}
       >
         <span className="fab-icon">✦</span>
-        <span>AI Stylist</span>
+        <span>Style Assistant</span>
       </button>
       {ai && (
         <div
+          ref={dialogRef}
           className="ai-box on"
           role="dialog"
-          aria-label="Shreeji AI Stylist"
+          aria-modal="true"
+          aria-label="Shreeji style assistant"
         >
           <div className="ai-head">
-            <b>Shreeji AI Stylist</b>
+            <b>Shreeji Style Assistant</b>
             <button
               className="iconbtn"
               type="button"
-              aria-label="Close AI stylist"
+              aria-label="Close style assistant"
               onClick={() => setAi(false)}
             >
               ×
@@ -32,8 +36,8 @@ function AiStylist({ ai, setAi, aiLog, aiInput, setAiInput, askAI }) {
           </div>
           <div className="ai-log">
             <p>
-              <b>AI:</b> Tell me your budget, jewellery type or occasion and
-              I’ll shortlist products.
+              <b>Assistant:</b> I match catalogue pieces by keyword, category
+              and budget. This on-site matcher is not a language model.
             </p>
             {aiLog.map((m, i) => (
               <React.Fragment key={i}>
@@ -41,7 +45,7 @@ function AiStylist({ ai, setAi, aiLog, aiInput, setAiInput, askAI }) {
                   <b>You:</b> {m.q}
                 </p>
                 <p>
-                  <b>AI:</b> {m.a}
+                  <b>Assistant:</b> {m.a}
                 </p>
               </React.Fragment>
             ))}
@@ -51,9 +55,9 @@ function AiStylist({ ai, setAi, aiLog, aiInput, setAiInput, askAI }) {
               value={aiInput}
               onChange={(e) => setAiInput(e.target.value)}
               placeholder={AI_PLACEHOLDER}
-              aria-label="Message the AI stylist"
+              aria-label="Message the style assistant"
             />
-            <button type="submit" aria-label="Ask AI stylist">
+            <button type="submit" aria-label="Ask style assistant">
               →
             </button>
           </form>

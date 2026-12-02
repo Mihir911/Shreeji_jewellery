@@ -1,14 +1,13 @@
-import { emptyCatalog } from "../app/constants.js";
 import { ENDPOINTS, fetchJson } from "../lib/api.js";
 
 export function useSession({
   password,
   setPassword,
   setSession,
-  setCatalog,
   setStatus,
   toast,
   loadCatalogue,
+  resetAdminState,
 }) {
   async function login(event) {
     event.preventDefault();
@@ -19,8 +18,8 @@ export function useSession({
         body: JSON.stringify({ password }),
       });
       setPassword("");
-      setSession(true);
       await loadCatalogue();
+      setSession(true);
       toast("Admin session opened.");
     } catch (error) {
       setStatus(error.message || "Sign-in failed");
@@ -31,9 +30,13 @@ export function useSession({
   async function logout() {
     try {
       await fetchJson(ENDPOINTS.logout, { method: "POST" });
-    } catch {}
+    } catch (error) {
+      setStatus("Sign-out failed");
+      toast(error.message || "Sign-out failed", 5000);
+      return;
+    }
+    resetAdminState();
     setSession(false);
-    setCatalog(emptyCatalog);
     setStatus("Signed out");
   }
 

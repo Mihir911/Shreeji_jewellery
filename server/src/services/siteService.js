@@ -17,17 +17,24 @@ export const storefrontPaths = new Set([
   "/enquiry/",
 ]);
 
-export function dynamicStorefrontPath(requestPath, catalog) {
+export function resolveDynamicStorefrontPath(requestPath, catalog) {
   const match = requestPath.match(/^\/(products|categories|collections)\/([a-z0-9-]+)\/$/);
-  if (!match) return false;
-  const [, kind, slug] = match;
+  if (!match) return null;
+  const [, kind, value] = match;
   const entries =
     kind === "products"
       ? catalog.products
       : kind === "categories"
         ? catalog.categories
         : catalog.collections;
-  return entries.some((entry) => entry.slug === slug || entry.id === slug);
+  const entry = entries.find(
+    (item) => item.slug === value || item.id === value,
+  );
+  return entry ? { kind, value, entry } : null;
+}
+
+export function dynamicStorefrontPath(requestPath, catalog) {
+  return Boolean(resolveDynamicStorefrontPath(requestPath, catalog));
 }
 
 export function sitemapXml(siteUrl, catalog) {
@@ -66,6 +73,7 @@ export function storefrontMeta(requestPath, siteUrl, catalog) {
           : catalog.collections;
     const entry = entries.find((item) => item.slug === slug || item.id === slug);
     if (entry) {
+      meta.canonical = `${siteUrl}/${kind}/${entry.slug}/`;
       meta.title = entry.seo?.title || `${entry.name} — Shreeji Jewellers`;
       meta.description =
         entry.seo?.description ||

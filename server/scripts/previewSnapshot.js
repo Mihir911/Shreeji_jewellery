@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnvFiles } from "../src/config/env.js";
 import { readConfig } from "../src/config/index.js";
-import { validateCatalog } from "../src/validation/catalogue.schema.js";
+import { validateCatalog } from "../src/validation/catalogueSchema.js";
 
 const serverDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),

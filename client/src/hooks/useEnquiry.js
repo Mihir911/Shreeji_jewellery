@@ -66,15 +66,14 @@ export function useEnquiry({
       rec = [...products].sort(
         (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity),
       );
-    if (!rec.length) rec = products.slice(0, 3);
     const answer = rec.length
-      ? "I recommend " +
+      ? "Catalogue matches: " +
         rec
           .slice(0, 3)
           .map((p) => p.name + " (" + price(p) + ")")
           .join(", ") +
         "."
-      : "The catalogue is being prepared. Please ask us on WhatsApp for current designs.";
+      : "I could not find a catalogue match yet. Try a category such as rings or necklaces, or include a budget. You can also ask us directly on WhatsApp.";
     setAiLog((log) => [...log, { q: raw, a: answer }]);
     setAiInput("");
   }

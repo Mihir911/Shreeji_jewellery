@@ -9,6 +9,7 @@ export default function BannersTab({
   setBannerForm,
   addBanner,
   prepBannerImage,
+  toggleBanner,
   removeBanner,
 }) {
   return (
@@ -26,7 +27,7 @@ export default function BannersTab({
           <h3>Homepage Banners</h3>
           <div id="bannerList">
             {banners.length ? banners.map((banner) => (
-              <BannerItem key={banner.id} banner={banner} onRemove={removeBanner} />
+              <BannerItem key={banner.id} banner={banner} onToggle={toggleBanner} onRemove={removeBanner} />
             )) : <div className="empty">No homepage banners yet.</div>}
           </div>
         </div>

@@ -94,9 +94,9 @@ export function useReveal({ query, path, limit, catalog }) {
   }, [query, path, limit, catalog]);
 }
 
-export function useBodyLock({ search, menu }) {
+export function useBodyLock({ search, menu, ai }) {
   useEffect(() => {
-    document.body.classList.toggle("lock", search || menu);
+    document.body.classList.toggle("lock", search || menu || ai);
     return () => document.body.classList.remove("lock");
-  }, [search, menu]);
+  }, [search, menu, ai]);
 }

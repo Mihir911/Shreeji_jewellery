@@ -183,6 +183,19 @@ export function validateCatalog(raw, cloud) {
         throw Error(`${p.id}: missing/unpublished collection ${ref}`);
     }
   }
+  for (const banner of homepage.banners.filter((item) => item.published)) {
+    if (banner.path === "/shop/" || banner.path === "/collections/") continue;
+    const match = banner.path.match(
+      /^\/(categories|collections)\/([a-z0-9-]+)\/?$/,
+    );
+    const target = match
+      ? (match[1] === "categories" ? categories : collections).find(
+          (item) => item.slug === match[2] || item.id === match[2],
+        )
+      : null;
+    if (!target || !target.published)
+      throw Error(`${banner.id}: missing/unpublished banner target`);
+  }
   const images = [
     ...products.flatMap((p) => p.images),
     ...categories.map((c) => c.image),

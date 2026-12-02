@@ -1,5 +1,15 @@
 import { errorMessage } from "./api.js";
 
+const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_BYTES = 8 * 1024 * 1024;
+
+export function validateImage(file) {
+  if (!file) throw Error("Choose an image file first.");
+  if (!ACCEPTED_TYPES.has(file.type))
+    throw Error("Use a JPEG, PNG or WebP image.");
+  if (file.size > MAX_BYTES) throw Error("Keep images under 8 MB.");
+}
+
 export function readImage(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -14,27 +24,47 @@ export function readImage(file) {
   });
 }
 
-export async function resizedImage(file, maxWidth, maxHeight, quality) {
-  const image = await readImage(file);
-  const scale = Math.min(1, maxWidth / image.width, maxHeight / image.height);
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(image.width * scale);
-  canvas.height = Math.round(image.height * scale);
-  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", quality);
+function resizedImageBlob(file, maxWidth, maxHeight, quality) {
+  return readImage(file).then((image) => {
+    const scale = Math.min(1, maxWidth / image.width, maxHeight / image.height);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+    const context = canvas.getContext("2d");
+    if (!context) throw Error("This browser cannot resize images.");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (blob) =>
+          blob
+            ? resolve(blob)
+            : reject(Error("That image could not be prepared.")),
+        "image/jpeg",
+        quality,
+      );
+    });
+  });
 }
 
 export async function uploadToCloudinary(file, maxWidth, maxHeight, quality, config) {
-  const previewData = await resizedImage(file, maxWidth, maxHeight, quality);
-  const blob = await (await fetch(previewData)).blob();
+  validateImage(file);
+  const blob = await resizedImageBlob(file, maxWidth, maxHeight, quality);
   const body = new FormData();
   body.append("file", blob, file.name.replace(/\.[^.]+$/, "") + ".jpg");
   body.append("upload_preset", config.uploadPreset);
-  const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/image/upload`,
-    { method: "POST", body },
-  );
-  const data = await response.json();
-  if (!response.ok) throw Error(errorMessage(data, "Upload failed"));
-  return { preview: previewData, url: data.secure_url };
+  let response;
+  let data;
+  try {
+    response = await fetch(
+      `https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/image/upload`,
+      { method: "POST", body },
+    );
+    data = await response.json().catch(() => ({}));
+  } catch {
+    throw Error("Cloudinary could not be reached. Check your connection.");
+  }
+  if (!response.ok) throw Error(errorMessage(data, "Cloudinary upload failed."));
+  if (!/^https:\/\/res\.cloudinary\.com\//.test(data.secure_url || ""))
+    throw Error("Cloudinary did not return a secure image URL.");
+  return { url: data.secure_url };
 }

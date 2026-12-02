@@ -24,6 +24,18 @@ export function useBanners({ catalog, bannerForm, setBannerForm, setBannerPrevie
     }
   }
 
+  async function toggleBanner(id) {
+    const banner = catalog.homepage.banners.find((item) => item.id === id);
+    if (!banner) return;
+    await saveHomepage(
+      (homepage) => {
+        const target = homepage.banners.find((item) => item.id === id);
+        if (target) target.published = !target.published;
+      },
+      `${banner.published ? "Hidden" : "Published"} banner: ${banner.title}`,
+    );
+  }
+
   async function removeBanner(id) {
     if (!confirm("Remove this banner from MongoDB?")) return;
     await saveHomepage(
@@ -34,5 +46,5 @@ export function useBanners({ catalog, bannerForm, setBannerForm, setBannerPrevie
     );
   }
 
-  return { addBanner, removeBanner };
+  return { addBanner, toggleBanner, removeBanner };
 }

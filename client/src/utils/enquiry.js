@@ -59,9 +59,9 @@ export function enquiryLink(items, products, number, site) {
     return `Product Name: ${p.name}\nProduct Code: ${p.sku}${variant ? "\nSelected Variant: " + variant.label : ""}\nProduct Link: ${new URL("/products/" + p.slug + "/", site).href}`;
   });
   const message =
-    "Hello! I am interested in purchasing this jewellery.\n\n" +
+    "Hello! I would like to enquire about these pieces.\n\n" +
     lines.join("\n\n") +
-    "\n\nCould you please let me know the current price and explain how I can place an order?\n\nThank you!";
+    "\n\nCould you please share the current price and availability, and how I can visit or contact the store?\n\nThank you!";
   const url =
     "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
   if (url.length > 7000)

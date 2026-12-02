@@ -4,9 +4,9 @@ import ProductForm from "./ProductForm.jsx";
 export default function ProductsTab({
   products,
   categories,
+  collectionOptions,
   productForm,
   categoryOptions,
-  preview,
   saving,
   setProductForm,
   saveProduct,
@@ -21,7 +21,7 @@ export default function ProductsTab({
         <ProductForm
           form={productForm}
           categoryOptions={categoryOptions}
-          preview={preview}
+          collectionOptions={collectionOptions}
           saving={saving}
           setForm={setProductForm}
           onSave={saveProduct}

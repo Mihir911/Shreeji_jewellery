@@ -17,6 +17,7 @@ export function bannerInput(form) {
     eyebrow: form.bEyebrow.trim() || "SHREEJI JEWELLERS",
     subtitle: form.bSubtitle.trim() || title,
     cta: form.bCta.trim() || "Explore",
+    published: Boolean(form.bPublished),
   };
 }
 
@@ -31,6 +32,6 @@ export function bannerDraft(input, catalog) {
     image: { url: input.image, alt: input.title },
     cta: input.cta,
     path: input.path,
-    published: true,
+    published: input.published,
   };
 }

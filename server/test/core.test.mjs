@@ -1,9 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseHttpOrigin, readConfig } from "../src/config/index.js";
-import { sanitizeNext } from "../src/utils/sanitize-next.js";
-import { projectPublished, validateCatalog } from "../src/validation/catalogue.schema.js";
-import { readPreviewCatalog } from "../src/models/catalogue.repository.js";
+import { sanitizeNext } from "../src/utils/sanitizeNext.js";
+import { projectPublished, validateCatalog } from "../src/validation/catalogueSchema.js";
+import {
+  CatalogueConflictError,
+  CatalogueTransactionError,
+  replaceCatalogue,
+  readPreviewCatalog,
+} from "../src/models/catalogueRepository.js";
+import {
+  createSession,
+  findActiveSession,
+} from "../src/models/sessionModel.js";
 
 const cloud = "testcloud";
 const image = {
@@ -105,6 +114,85 @@ test("local preview reads the validated snapshot", async () => {
   assert.equal(catalog.collections.length, 11);
 });
 
+test("catalogue replacement rejects stale revisions before writing", async () => {
+  const calls = { delete: 0, insert: 0, meta: 0, aborts: 0 };
+  const collections = new Map();
+  const session = {
+    startTransaction() {},
+    async commitTransaction() {},
+    async abortTransaction() {
+      calls.aborts += 1;
+    },
+    async endSession() {},
+  };
+  const db = {
+    client: { startSession: () => session },
+    collection(name) {
+      if (!collections.has(name)) {
+        collections.set(name, {
+          createIndex: async () => {},
+          findOne: async () =>
+            name === "catalogue_meta" ? { revision: 5 } : null,
+          deleteMany: async () => {
+            calls.delete += 1;
+          },
+          insertMany: async () => {
+            calls.insert += 1;
+          },
+          replaceOne: async () => {
+            calls.meta += 1;
+          },
+        });
+      }
+      return collections.get(name);
+    },
+  };
+  const catalog = {
+    products: [],
+    categories: [],
+    collections: [],
+    homepage: {
+      banners: [],
+      editorial: { title: "", description: "", image: null },
+      reviews: [],
+    },
+  };
+  await assert.rejects(
+    () => replaceCatalogue(db, catalog, 4),
+    (error) => error instanceof CatalogueConflictError,
+  );
+  assert.deepEqual(calls, { delete: 0, insert: 0, meta: 0, aborts: 1 });
+});
+
+test("catalogue replacement refuses databases without transactions", async () => {
+  const collection = {
+    createIndex: async () => {},
+    findOne: async () => null,
+    deleteMany: async () => {},
+    insertMany: async () => {},
+    replaceOne: async () => {},
+  };
+  const db = { collection: () => collection };
+  await assert.rejects(
+    () =>
+      replaceCatalogue(
+        db,
+        {
+          products: [],
+          categories: [],
+          collections: [],
+          homepage: {
+            banners: [],
+            editorial: { title: "", description: "", image: null },
+            reviews: [],
+          },
+        },
+        0,
+      ),
+    (error) => error instanceof CatalogueTransactionError,
+  );
+});
+
 test("readConfig derives production cookie settings from the public origin", () => {
   const config = readConfig({ PUBLIC_ORIGIN: "https://example.com" });
   assert.equal(config.secure, true);
@@ -155,4 +243,44 @@ test("development allows local loopback origins", () => {
     PUBLIC_ORIGIN: "https://example.com",
   });
   assert.ok(!production.allowedOrigins.includes("http://127.0.0.1:4000"));
+});
+
+test("session indexes accept legacy names without conflicting", async () => {
+  const documents = new Map();
+  const collection = {
+    listIndexes: () => ({
+      toArray: async () => [
+        {
+          name: "expiresAt_1",
+          key: { expiresAt: 1 },
+          expireAfterSeconds: 0,
+        },
+        {
+          name: "tokenHash_1",
+          key: { tokenHash: 1 },
+          unique: true,
+        },
+      ],
+    }),
+    createIndex: async () => {
+      throw Error("existing indexes should be reused");
+    },
+    dropIndex: async () => {
+      throw Error("valid existing indexes should not be dropped");
+    },
+    insertOne: async (document) => documents.set(document.tokenHash, document),
+    findOne: async (query) => {
+      const document = documents.get(query.tokenHash);
+      return document && document.expiresAt > query.expiresAt.$gt
+        ? document
+        : null;
+    },
+    deleteOne: async (query) => documents.delete(query.tokenHash),
+  };
+  const getDb = async () => ({ collection: () => collection });
+  const token = "a".repeat(64);
+
+  await createSession(getDb, token, new Date(Date.now() + 60_000));
+  const session = await findActiveSession(getDb, token);
+  assert.ok(session);
 });

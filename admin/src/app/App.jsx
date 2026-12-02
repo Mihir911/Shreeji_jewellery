@@ -11,12 +11,14 @@ import LeadsTab from "../features/leads/LeadsTab.jsx";
 import ProductsTab from "../features/products/ProductsTab.jsx";
 import ReviewsTab from "../features/reviews/ReviewsTab.jsx";
 import SettingsTab from "../features/settings/SettingsTab.jsx";
+import TaxonomyTab from "../features/taxonomy/TaxonomyTab.jsx";
 import { useBanners } from "../hooks/useBanners.js";
 import { useCatalogue } from "../hooks/useCatalogue.js";
 import { useCloudinaryUpload } from "../hooks/useCloudinaryUpload.js";
 import { useProducts } from "../hooks/useProducts.js";
 import { useReviews } from "../hooks/useReviews.js";
 import { useSession } from "../hooks/useSession.js";
+import { useTaxonomy } from "../hooks/useTaxonomy.js";
 import { useToast } from "../hooks/useToast.js";
 import { ENDPOINTS, fetchJson } from "../lib/api.js";
 import { emptyBannerForm, emptyCatalog, emptyProductForm, emptyReviewForm } from "./constants.js";
@@ -29,13 +31,30 @@ export default function App() {
   const [productForm, setProductForm] = useState(emptyProductForm);
   const [bannerForm, setBannerForm] = useState(emptyBannerForm);
   const [reviewForm, setReviewForm] = useState(emptyReviewForm);
-  const [preview, setPreview] = useState("");
   const [bannerPreview, setBannerPreview] = useState("");
   const [status, setStatus] = useState("Connecting…");
   const [toastText, setToastText] = useState("");
   const [password, setPassword] = useState("");
   const [saving, setSaving] = useState(false);
   const toastTimer = useRef(null);
+
+  function resetAdminState() {
+    setCatalog(emptyCatalog);
+    setConfig({});
+    setProductForm(emptyProductForm);
+    setBannerForm(emptyBannerForm);
+    setReviewForm(emptyReviewForm);
+    setBannerPreview("");
+    setTab("products");
+    setPassword("");
+    setSaving(false);
+  }
+
+  function handleUnauthorized() {
+    resetAdminState();
+    setSession(false);
+    setStatus("Session expired. Sign in again.");
+  }
 
   const toast = useToast(setToastText, toastTimer);
   const { loadCatalogue, mutateCatalogue, saveHomepage } = useCatalogue({
@@ -46,27 +65,27 @@ export default function App() {
     setStatus,
     setSaving,
     toast,
+    onUnauthorized: handleUnauthorized,
   });
   const { login, logout } = useSession({
     password,
     setPassword,
     setSession,
-    setCatalog,
     setStatus,
     toast,
     loadCatalogue,
+    resetAdminState,
   });
   const uploadImage = useCloudinaryUpload({ config, setStatus });
   const { resetProductForm, editProduct, saveProduct, removeProduct } = useProducts({
     catalog,
     productForm,
     setProductForm,
-    setPreview,
     setTab,
     toast,
     mutateCatalogue,
   });
-  const { addBanner, removeBanner } = useBanners({
+  const { addBanner, toggleBanner, removeBanner } = useBanners({
     catalog,
     bannerForm,
     setBannerForm,
@@ -81,12 +100,16 @@ export default function App() {
     toast,
     saveHomepage,
   });
+  const taxonomy = useTaxonomy({ catalog, mutateCatalogue, toast });
 
   useEffect(() => {
     fetchJson(ENDPOINTS.session)
       .then((data) => {
         setSession(Boolean(data.authenticated));
-        if (data.authenticated) return loadCatalogue();
+        if (data.authenticated)
+          return loadCatalogue().catch((error) => {
+            if (error.status !== 401) setStatus("Catalogue unavailable");
+          });
         setStatus("Password required");
       })
       .catch(() => {
@@ -97,28 +120,36 @@ export default function App() {
   }, []);
 
   async function prepImage(event) {
+    const input = event.currentTarget;
     try {
       const result = await uploadImage(event.target.files?.[0], 980, 1100, 0.8);
       if (!result) return;
-      setPreview(result.preview);
-      setProductForm((form) => ({ ...form, imageUrl: result.url }));
+      setProductForm((form) => ({
+        ...form,
+        images: [...form.images, { url: result.url, alt: form.name || "Product image" }],
+      }));
       toast("Image uploaded to Cloudinary.");
     } catch (error) {
       setStatus("Image upload failed");
       toast(error.message, 5000);
+    } finally {
+      input.value = "";
     }
   }
 
   async function prepBannerImage(event) {
+    const input = event.currentTarget;
     try {
       const result = await uploadImage(event.target.files?.[0], 1800, 1200, 0.84);
       if (!result) return;
-      setBannerPreview(result.preview);
+      setBannerPreview(result.url);
       setBannerForm((form) => ({ ...form, bImage: result.url }));
       toast("Banner uploaded to Cloudinary.");
     } catch (error) {
       setStatus("Image upload failed");
       toast(error.message, 5000);
+    } finally {
+      input.value = "";
     }
   }
 
@@ -127,15 +158,26 @@ export default function App() {
       type: "application/json",
     });
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+    link.href = url;
     link.download = "shreeji-catalogue-backup.json";
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(link.href);
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   }
 
   function openStore() {
     if (!config.siteUrl) return toast("Storefront URL is not configured.", 4000);
     window.open(config.siteUrl, "_blank", "noopener");
+  }
+
+  function reloadCatalogue() {
+    return loadCatalogue()
+      .then(() => toast("Catalogue reloaded."))
+      .catch((error) => {
+        if (error.status !== 401) toast(error.message, 5000);
+      });
   }
 
   if (session === null)
@@ -175,9 +217,9 @@ export default function App() {
           <ProductsTab
             products={products}
             categories={categories}
+            collectionOptions={collections}
             productForm={productForm}
             categoryOptions={categoryOptions}
-            preview={preview}
             saving={saving}
             setProductForm={setProductForm}
             saveProduct={saveProduct}
@@ -185,6 +227,36 @@ export default function App() {
             resetProductForm={resetProductForm}
             editProduct={editProduct}
             removeProduct={removeProduct}
+          />
+        )}
+
+        {tab === "categories" && (
+          <TaxonomyTab
+            kind="categories"
+            title="Categories"
+            items={categories}
+            form={taxonomy.forms.categories}
+            saving={saving}
+            setForm={(value) => taxonomy.setForm("categories", value)}
+            onAdd={(event) => taxonomy.add("categories", event)}
+            onRename={(id, value) => taxonomy.rename("categories", id, value)}
+            onToggle={(id) => taxonomy.toggle("categories", id)}
+            onRemove={(id) => taxonomy.remove("categories", id)}
+          />
+        )}
+
+        {tab === "collections" && (
+          <TaxonomyTab
+            kind="collections"
+            title="Collections"
+            items={collections}
+            form={taxonomy.forms.collections}
+            saving={saving}
+            setForm={(value) => taxonomy.setForm("collections", value)}
+            onAdd={(event) => taxonomy.add("collections", event)}
+            onRename={(id, value) => taxonomy.rename("collections", id, value)}
+            onToggle={(id) => taxonomy.toggle("collections", id)}
+            onRemove={(id) => taxonomy.remove("collections", id)}
           />
         )}
 
@@ -197,6 +269,7 @@ export default function App() {
             setBannerForm={setBannerForm}
             addBanner={addBanner}
             prepBannerImage={prepBannerImage}
+            toggleBanner={toggleBanner}
             removeBanner={removeBanner}
           />
         )}
@@ -217,7 +290,7 @@ export default function App() {
         {tab === "settings" && (
           <SettingsTab
             config={config}
-            onReload={() => loadCatalogue().then(() => toast("Catalogue reloaded."))}
+            onReload={reloadCatalogue}
             onExport={exportData}
           />
         )}

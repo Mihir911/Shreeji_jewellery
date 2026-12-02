@@ -1,11 +1,14 @@
 import { emptyProductForm } from "../app/constants.js";
-import { productDraft, productForEdit, productInput } from "../features/products/productModel.js";
+import {
+  productDraft,
+  productForEdit,
+  productInput,
+} from "../features/products/productModel.js";
 
 export function useProducts({
   catalog,
   productForm,
   setProductForm,
-  setPreview,
   setTab,
   toast,
   mutateCatalogue,
@@ -15,14 +18,12 @@ export function useProducts({
       ...emptyProductForm,
       cat: catalog.categories[0]?.id || "",
     });
-    setPreview("");
   }
 
   function editProduct(id) {
     const product = catalog.products.find((item) => item.id === id);
     if (!product) return;
-    setProductForm(productForEdit(product, catalog.collections));
-    setPreview(product.images?.[0]?.url || "");
+    setProductForm(productForEdit(product));
     setTab("products");
     toast("Editing " + product.name);
     window.scrollTo({ top: 260, behavior: "smooth" });
@@ -32,11 +33,21 @@ export function useProducts({
     event.preventDefault();
     const input = productInput(productForm, catalog);
     if (!input.name) return toast("Enter product name");
-    if (!Number.isFinite(input.price) || input.price <= 0) return toast("Enter a valid price");
+    if (!input.categoryId)
+      return toast("Add a category before saving products.");
+    if (!catalog.categories.some((item) => item.id === input.categoryId))
+      return toast("Choose an existing category.");
+    if (!input.priceOnEnquiry) {
+      if (input.priceBlank)
+        return toast("Enter a price or choose price on enquiry.");
+      if (!Number.isFinite(input.price) || input.price < 0)
+        return toast("Enter a valid non-negative price.");
+    }
     if (!input.description) return toast("Enter a product description");
-    if (!input.imageUrl) return toast("Upload a product image first.");
-    if (!/^https:\/\/res\.cloudinary\.com\//.test(input.imageUrl))
-      return toast("Use a secure Cloudinary image/upload URL", 5000);
+    if (!input.images.length && productForm.published)
+      return toast("Upload at least one image before publishing.");
+    if (input.images.some((image) => !/^https:\/\/res\.cloudinary\.com\//.test(image.url)))
+      return toast("Use secure Cloudinary image URLs only.", 5000);
 
     const draft = productDraft(productForm, catalog, input);
     const saved = await mutateCatalogue(
@@ -49,12 +60,13 @@ export function useProducts({
   async function removeProduct(id) {
     const product = catalog.products.find((item) => item.id === id);
     if (!product || !confirm("Remove this product from MongoDB?")) return;
-    await mutateCatalogue(
+    const saved = await mutateCatalogue(
       (candidate) => {
         candidate.products = candidate.products.filter((item) => item.id !== id);
       },
       "Removed product: " + product.name,
     );
+    if (saved && productForm.editId === id) resetProductForm();
   }
 
   return { resetProductForm, editProduct, saveProduct, removeProduct };

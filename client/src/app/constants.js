@@ -74,6 +74,7 @@ export const FOOTER_TALK = {
 };
 export const FOOTER_COPYRIGHT = "© 2026 Shreeji Jewellers · developed by ";
 export const FOOTER_DEVELOPER = "vistorixMedia";
+export const FOOTER_DEVELOPER_URL = "https://vistorixmedia.netlify.app/";
 export const FOOTER_BOTTOM_RIGHT = "Discover · Save · Enquire";
 
 export const AI_KEYWORDS = [

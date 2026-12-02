@@ -6,8 +6,8 @@ function EnquiryPage({ products, basket, wishlist, persist, enquire, setNotice }
     <section className="section">
       <h1>A little closer.</h1>
       <p>
-        Your enquiry basket. The owner will confirm prices and purchasing
-        details on WhatsApp.
+        Your enquiry basket. The owner will confirm prices, availability and
+        store visiting details on WhatsApp.
       </p>
       {basket.map((x, i) => {
         const p = products.find((p) => p.id === x.id);

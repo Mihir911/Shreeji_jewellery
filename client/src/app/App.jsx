@@ -60,7 +60,7 @@ export default function App({ catalog, path = "/", site = "", number = "", apiEr
   useEscapeClose({ menu, setMenu, setSearch, setAi });
   useScroll({ setScrolled });
   useReveal({ query, path, limit, catalog });
-  useBodyLock({ search, menu });
+  useBodyLock({ search, menu, ai });
   const { persist, wish, add } = useSelections({
     wishlist,
     basket,

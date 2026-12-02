@@ -1,0 +1,819 @@
+{
+  "products": [
+    {
+      "id": "aekta-diamond-bangle",
+      "name": "Aekta Diamond Bangle",
+      "slug": "aekta-diamond-bangle",
+      "sku": "AUR-109",
+      "description": "A polished bangle with a modern diamond-inspired pattern, balanced for festive and formal styling.",
+      "category": "bangles",
+      "collections": [
+        "aekta"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aekta-diamond-bangle-1.jpg",
+          "alt": "Aekta Diamond Bangle"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aekta-diamond-bangle-2.jpg",
+          "alt": "Aekta Diamond Bangle — alternate crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 164408,
+      "oldPrice": 181220,
+      "stock": 4,
+      "badge": "Collection",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": false,
+      "createdAt": "2026-11-05",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "amara-mangalsutra",
+      "name": "Amara Mangalsutra",
+      "slug": "amara-mangalsutra",
+      "sku": "AUR-110",
+      "description": "A contemporary mangalsutra that brings together traditional black-bead cues and a clean modern pendant.",
+      "category": "mangalsutra",
+      "collections": [
+        "amara"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-1.jpg",
+          "alt": "Amara Mangalsutra"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-2.jpg",
+          "alt": "Amara Mangalsutra — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "large",
+          "label": "Large"
+        }
+      ],
+      "price": 49936,
+      "oldPrice": 50745,
+      "stock": 9,
+      "badge": "Bestseller",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": false,
+      "createdAt": "2026-11-04",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "astra-ruby-bracelet",
+      "name": "Astra Ruby Bracelet",
+      "slug": "astra-ruby-bracelet",
+      "sku": "AUR-103",
+      "description": "A graceful bracelet blending warm rose-gold tones with a ruby-inspired centre detail and bright accents.",
+      "category": "bracelets",
+      "collections": [
+        "astra"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/astra-ruby-bracelet-1.jpg",
+          "alt": "Astra Ruby Bracelet"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/astra-ruby-bracelet-2.jpg",
+          "alt": "Astra Ruby Bracelet — alternate crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 72042,
+      "oldPrice": 81661,
+      "stock": 8,
+      "badge": "Signature",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-11",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "aurora-diamond-necklace",
+      "name": "Aurora Diamond Necklace",
+      "slug": "aurora-diamond-necklace",
+      "sku": "AUR-105",
+      "description": "A statement necklace with elegant rhythm and luminous detailing for weddings, receptions and landmark celebrations.",
+      "category": "necklaces",
+      "collections": [
+        "aurora"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aurora-diamond-necklace-1.jpg",
+          "alt": "Aurora Diamond Necklace"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aurora-diamond-necklace-2.jpg",
+          "alt": "Aurora Diamond Necklace — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "18KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 180131,
+      "oldPrice": 192536,
+      "stock": 5,
+      "badge": "Icon",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-09",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "celeste-halo-diamond-ring",
+      "name": "Celeste Halo Diamond Ring",
+      "slug": "celeste-halo-diamond-ring",
+      "sku": "AUR-101",
+      "description": "A luminous halo-inspired ring with a sculptural profile, designed for proposals, milestones and everyday brilliance.",
+      "category": "rings",
+      "collections": [
+        "celeste"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-1.jpg",
+          "alt": "Celeste Halo Diamond Ring"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-2.jpg",
+          "alt": "Celeste Halo Diamond Ring — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "large",
+          "label": "Large"
+        }
+      ],
+      "price": 52768,
+      "oldPrice": 60440,
+      "stock": 12,
+      "badge": "Bestseller",
+      "published": true,
+      "featured": false,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-13",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "crown-star-diamond-ring",
+      "name": "Crown Star Diamond Ring",
+      "slug": "crown-star-diamond-ring",
+      "sku": "AUR-111",
+      "description": "A high-brilliance ring inspired by star geometry, with a refined setting that catches light from every angle.",
+      "category": "rings",
+      "collections": [
+        "crown-star"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+          "alt": "Crown Star Diamond Ring"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+          "alt": "Crown Star Diamond Ring — alternate crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "18KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 108186,
+      "oldPrice": 124872,
+      "stock": 6,
+      "badge": "Premium",
+      "published": true,
+      "featured": false,
+      "trending": true,
+      "newArrival": false,
+      "createdAt": "2026-11-03",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "elara-solitaire-ring",
+      "name": "Elara Solitaire Ring",
+      "slug": "elara-solitaire-ring",
+      "sku": "AUR-107",
+      "description": "A timeless solitaire-inspired ring with a graceful band designed around a radiant centre stone.",
+      "category": "rings",
+      "collections": [
+        "promise"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+          "alt": "Elara Solitaire Ring"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-2.jpg",
+          "alt": "Elara Solitaire Ring — alternate crop"
+        }
+      ],
+      "material": "Rose Gold",
+      "plating": null,
+      "purity": "18KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "large",
+          "label": "Large"
+        }
+      ],
+      "price": 94065,
+      "oldPrice": 102657,
+      "stock": 7,
+      "badge": "Engagement",
+      "published": true,
+      "featured": true,
+      "trending": true,
+      "newArrival": true,
+      "createdAt": "2026-11-07",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "liora-gold-hoops",
+      "name": "Liora Gold Hoops",
+      "slug": "liora-gold-hoops",
+      "sku": "AUR-106",
+      "description": "Polished hoops with a soft architectural curve and lightweight construction for all-day wear.",
+      "category": "earrings",
+      "collections": [
+        "everyday"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/liora-gold-hoops-1.jpg",
+          "alt": "Liora Gold Hoops"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/liora-gold-hoops-2.jpg",
+          "alt": "Liora Gold Hoops — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 45519,
+      "oldPrice": 50884,
+      "stock": 22,
+      "badge": "Most Loved",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-08",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "mira-teardrop-pendant",
+      "name": "Mira Teardrop Pendant",
+      "slug": "mira-teardrop-pendant",
+      "sku": "AUR-104",
+      "description": "A teardrop pendant with a modern refined line, created to layer beautifully or shine on its own.",
+      "category": "pendants",
+      "collections": [
+        "mira"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/mira-teardrop-pendant-1.jpg",
+          "alt": "Mira Teardrop Pendant"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/mira-teardrop-pendant-2.jpg",
+          "alt": "Mira Teardrop Pendant — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "large",
+          "label": "Large"
+        }
+      ],
+      "price": 65603,
+      "oldPrice": 73028,
+      "stock": 10,
+      "badge": "New",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-10",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "noor-diamond-stud-earrings",
+      "name": "Noor Diamond Stud Earrings",
+      "slug": "noor-diamond-stud-earrings",
+      "sku": "AUR-102",
+      "description": "Elegant diamond-inspired studs with a clean silhouette and refined setting for effortless day-to-night dressing.",
+      "category": "earrings",
+      "collections": [
+        "noor"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/noor-diamond-stud-earrings-1.jpg",
+          "alt": "Noor Diamond Stud Earrings"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/noor-diamond-stud-earrings-2.jpg",
+          "alt": "Noor Diamond Stud Earrings — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 38039,
+      "oldPrice": 42322,
+      "stock": 18,
+      "badge": "New",
+      "published": true,
+      "featured": false,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-12",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "serein-layered-chain",
+      "name": "Serein Layered Chain",
+      "slug": "serein-layered-chain",
+      "sku": "AUR-108",
+      "description": "A delicate layered chain look that pairs beautifully with shirts, dresses and festive separates.",
+      "category": "necklaces",
+      "collections": [
+        "everyday"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/serein-layered-chain-1.jpg",
+          "alt": "Serein Layered Chain"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/serein-layered-chain-2.jpg",
+          "alt": "Serein Layered Chain — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 80131,
+      "oldPrice": 92536,
+      "stock": 15,
+      "badge": "Trending",
+      "published": true,
+      "featured": true,
+      "trending": false,
+      "newArrival": true,
+      "createdAt": "2026-11-06",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "solis-pendant-set",
+      "name": "Solis Pendant Set",
+      "slug": "solis-pendant-set",
+      "sku": "AUR-112",
+      "description": "A gift-ready pendant set with floral-inspired geometry and polished finishing.",
+      "category": "pendants",
+      "collections": [
+        "solis"
+      ],
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/solis-pendant-set-1.jpg",
+          "alt": "Solis Pendant Set"
+        },
+        {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/solis-pendant-set-2.jpg",
+          "alt": "Solis Pendant Set — alternate crop"
+        }
+      ],
+      "material": "Yellow Gold",
+      "plating": null,
+      "purity": "14KT",
+      "weight": null,
+      "gemstones": [],
+      "variants": [],
+      "price": 53013,
+      "oldPrice": 59987,
+      "stock": 11,
+      "badge": "Gift Pick",
+      "published": true,
+      "featured": false,
+      "trending": false,
+      "newArrival": false,
+      "createdAt": "2026-11-02",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "rings",
+      "name": "Rings",
+      "slug": "rings",
+      "description": "Explore the rings edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-1.jpg",
+        "alt": "Rings jewellery"
+      },
+      "published": true
+    },
+    {
+      "id": "earrings",
+      "name": "Earrings",
+      "slug": "earrings",
+      "description": "Explore the earrings edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/noor-diamond-stud-earrings-1.jpg",
+        "alt": "Earrings jewellery"
+      },
+      "published": true
+    },
+    {
+      "id": "bracelets",
+      "name": "Bracelets",
+      "slug": "bracelets",
+      "description": "Explore the bracelets edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/astra-ruby-bracelet-1.jpg",
+        "alt": "Bracelets jewellery"
+      },
+      "published": true
+    },
+    {
+      "id": "pendants",
+      "name": "Pendants",
+      "slug": "pendants",
+      "description": "Explore the pendants edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/mira-teardrop-pendant-1.jpg",
+        "alt": "Pendants jewellery"
+      },
+      "published": true
+    },
+    {
+      "id": "necklaces",
+      "name": "Necklaces",
+      "slug": "necklaces",
+      "description": "Explore the necklaces edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aurora-diamond-necklace-1.jpg",
+        "alt": "Necklaces jewellery"
+      },
+      "published": true
+    },
+    {
+      "id": "bangles",
+      "name": "Bangles",
+      "slug": "bangles",
+      "description": "Explore the bangles edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aekta-diamond-bangle-1.jpg",
+        "alt": "Bangles jewellery"
+      },
+      "published": true
+    },
+    {
+      "id": "mangalsutra",
+      "name": "Mangalsutra",
+      "slug": "mangalsutra",
+      "description": "Explore the mangalsutra edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-1.jpg",
+        "alt": "Mangalsutra jewellery"
+      },
+      "published": true
+    }
+  ],
+  "collections": [
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "slug": "celeste",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/celeste-halo-diamond-ring-1.jpg",
+        "alt": "Celeste collection"
+      },
+      "published": true
+    },
+    {
+      "id": "noor",
+      "name": "Noor",
+      "slug": "noor",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/noor-diamond-stud-earrings-1.jpg",
+        "alt": "Noor collection"
+      },
+      "published": true
+    },
+    {
+      "id": "astra",
+      "name": "Astra",
+      "slug": "astra",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/astra-ruby-bracelet-1.jpg",
+        "alt": "Astra collection"
+      },
+      "published": true
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "slug": "mira",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/mira-teardrop-pendant-1.jpg",
+        "alt": "Mira collection"
+      },
+      "published": true
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "slug": "aurora",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aurora-diamond-necklace-1.jpg",
+        "alt": "Aurora collection"
+      },
+      "published": true
+    },
+    {
+      "id": "everyday",
+      "name": "Everyday",
+      "slug": "everyday",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/liora-gold-hoops-1.jpg",
+        "alt": "Everyday collection"
+      },
+      "published": true
+    },
+    {
+      "id": "promise",
+      "name": "Promise",
+      "slug": "promise",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+        "alt": "Promise collection"
+      },
+      "published": true
+    },
+    {
+      "id": "aekta",
+      "name": "Aekta",
+      "slug": "aekta",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/aekta-diamond-bangle-1.jpg",
+        "alt": "Aekta collection"
+      },
+      "published": true
+    },
+    {
+      "id": "amara",
+      "name": "Amara",
+      "slug": "amara",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/amara-mangalsutra-1.jpg",
+        "alt": "Amara collection"
+      },
+      "published": true
+    },
+    {
+      "id": "crown-star",
+      "name": "Crown Star",
+      "slug": "crown-star",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+        "alt": "Crown Star collection"
+      },
+      "published": true
+    },
+    {
+      "id": "solis",
+      "name": "Solis",
+      "slug": "solis",
+      "description": "A curated Shreeji Jewellers edit.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/solis-pendant-set-1.jpg",
+        "alt": "Solis collection"
+      },
+      "published": true
+    }
+  ],
+  "homepage": {
+    "banners": [
+      {
+        "id": "banner-1",
+        "title": "A love story, set in light.",
+        "eyebrow": "THE BRIDAL EDIT",
+        "subtitle": "Discover statement diamonds and warm gold tones created for forever moments.",
+        "image": {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/banners/banner-1.jpg",
+          "alt": "A love story, set in light."
+        },
+        "cta": "Explore Bridal",
+        "path": "/collections/",
+        "published": true
+      },
+      {
+        "id": "banner-2",
+        "title": "Made for now. Kept for always.",
+        "eyebrow": "NEW ICONS",
+        "subtitle": "Modern rings, earrings and necklaces with refined silhouettes and effortless brilliance.",
+        "image": {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/banners/banner-2.jpg",
+          "alt": "Made for now. Kept for always."
+        },
+        "cta": "Shop New Arrivals",
+        "path": "/shop/",
+        "published": true
+      },
+      {
+        "id": "banner-3",
+        "title": "Beautiful beginnings deserve beautiful things.",
+        "eyebrow": "GIFTING",
+        "subtitle": "Thoughtful jewellery picks for birthdays, anniversaries, milestones and new chapters.",
+        "image": {
+          "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/banners/banner-3.jpg",
+          "alt": "Beautiful beginnings deserve beautiful things."
+        },
+        "cta": "Discover Gifts",
+        "path": "/collections/",
+        "published": true
+      }
+    ],
+    "editorial": {
+      "title": "Diamonds that become part of your story.",
+      "description": "Signature edits built around modern romance, everyday radiance and celebration.",
+      "image": {
+        "url": "https://res.cloudinary.com/dowxzfye6/image/upload/aurelia/catalogue/products/elara-solitaire-ring-1.jpg",
+        "alt": "Shreeji Jewellers editorial jewellery"
+      }
+    },
+    "reviews": [
+      {
+        "id": "review-1",
+        "name": "Riya Patel",
+        "city": "Ahmedabad",
+        "text": "The website made it very easy to compare designs. The collection felt premium and the WhatsApp assistance was quick and helpful.",
+        "rating": 5
+      },
+      {
+        "id": "review-2",
+        "name": "Meera Shah",
+        "city": "Surat",
+        "text": "I loved the presentation and smooth shopping experience. The jewellery looked beautiful and the checkout flow was simple.",
+        "rating": 5
+      },
+      {
+        "id": "review-3",
+        "name": "Kavya Mehta",
+        "city": "Mumbai",
+        "text": "The AI stylist helped me shortlist a gift within my budget. Very polished experience from browsing to enquiry.",
+        "rating": 5
+      },
+      {
+        "id": "review-4",
+        "name": "Nisha Desai",
+        "city": "Vadodara",
+        "text": "Fast, clean and mobile-friendly. Product images and collections are very easy to browse.",
+        "rating": 5
+      }
+    ]
+  }
+}

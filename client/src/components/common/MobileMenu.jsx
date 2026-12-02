@@ -1,9 +1,12 @@
 import React from "react";
 import { MOBILE_LINKS } from "../../app/constants.js";
+import { useFocusTrap } from "../../hooks/useFocusTrap.js";
 
 function MobileMenu({ menu, setMenu, setSearch }) {
+  const menuRef = useFocusTrap(menu, "button");
   return (
     <aside
+      ref={menuRef}
       className={"mobile-menu" + (menu ? " on" : "")}
       aria-label="Mobile menu"
       aria-hidden={!menu}

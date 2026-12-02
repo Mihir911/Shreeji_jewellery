@@ -1,7 +1,9 @@
 import express from "express";
-import { asyncRoute } from "../middleware/async.middleware.js";
+import { sendProblem } from "../http/problem.js";
+import { spa } from "../controllers/adminController.js";
+import { adminPageGuard } from "../middleware/sessionMiddleware.js";
 
-export function createAdminRouter(adminController, adminDir, adminPublicDir, guard) {
+export function createAdminRouter(adminDir, adminPublicDir) {
   const router = express.Router();
   const noStore = (res) => res.set("Cache-Control", "no-store");
 
@@ -21,9 +23,11 @@ export function createAdminRouter(adminController, adminDir, adminPublicDir, gua
       setHeaders: noStore,
     }),
   );
-  router.get("/logout", asyncRoute(adminController.logoutPage));
-  router.use(guard);
-  router.get(/^\/.*$/, adminController.spa);
+  router.use(adminPageGuard);
+  router.get("/logout", (req, res) =>
+    sendProblem(res, 405, "METHOD_NOT_ALLOWED", "Use POST /api/logout.", req),
+  );
+  router.get(/^\/.*$/, spa);
 
   return router;
 }

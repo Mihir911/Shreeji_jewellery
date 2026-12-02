@@ -1,10 +1,11 @@
 import { loadEnvFiles } from "./config/env.js";
-import { readConfig } from "./config/index.js";
+import { assertProductionConfig, readConfig } from "./config/index.js";
 import { createApp } from "./app.js";
 import { closeMongo, hasMongo } from "./infrastructure/mongo.js";
 
 loadEnvFiles();
 const config = readConfig();
+assertProductionConfig(config);
 const app = createApp(config);
 const server = app.listen(config.port, "0.0.0.0", () => {
   console.log(`Shreeji server listening on ${config.origin}`);

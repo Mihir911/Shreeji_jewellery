@@ -4,6 +4,7 @@ import {
   FOOTER_BOTTOM_RIGHT,
   FOOTER_COPYRIGHT,
   FOOTER_DEVELOPER,
+  FOOTER_DEVELOPER_URL,
   FOOTER_LINK_GROUPS,
   FOOTER_TAGLINE,
   FOOTER_TALK,
@@ -54,7 +55,17 @@ function Footer({ waHref, ai, setAi }) {
         <AddressCards dark />
       </div>
       <div className="footer-bottom">
-        <span>{FOOTER_COPYRIGHT}<span className="developed">{FOOTER_DEVELOPER}</span></span>
+        <span>
+          {FOOTER_COPYRIGHT}
+          <a
+            className="developed"
+            href={FOOTER_DEVELOPER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {FOOTER_DEVELOPER}
+          </a>
+        </span>
         <span>{FOOTER_BOTTOM_RIGHT}</span>
       </div>
     </footer>

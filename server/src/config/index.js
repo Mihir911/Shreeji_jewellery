@@ -32,6 +32,32 @@ function parseTrustProxy(value) {
   return raw;
 }
 
+function parsePort(value) {
+  if (value === undefined || value === "") return 4000;
+  const port = Number(value);
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
+    throw Error("PORT must be an integer between 1 and 65535");
+  return port;
+}
+
+function validMongoUri(value) {
+  return /^mongodb(?:\+srv)?:\/\/\S+$/i.test(value);
+}
+
+function validBcryptHash(value) {
+  return /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(value);
+}
+
+export function assertProductionConfig(config) {
+  if (config.nodeEnv !== "production") return;
+  if (!config.mongodbUri)
+    throw Error("MONGODB_URI is required in production");
+  if (!config.passwordHash)
+    throw Error("ADMIN_PASSWORD_HASH is required in production");
+  if (config.previewFromSnapshot)
+    throw Error("PREVIEW_FROM_SNAPSHOT must be false in production");
+}
+
 export function readConfig(env = process.env) {
   const nodeEnv = env.NODE_ENV || "development";
   const origin = parseHttpOrigin(
@@ -59,8 +85,13 @@ export function readConfig(env = process.env) {
     Math.max(Number(env.ADMIN_SESSION_HOURS) || 12, 1),
     168,
   );
-  const port = Number(env.PORT) || 4000;
+  const port = parsePort(env.PORT);
   const mongodbUri = String(env.MONGODB_URI || "").trim();
+  if (mongodbUri && !validMongoUri(mongodbUri))
+    throw Error("MONGODB_URI must use mongodb:// or mongodb+srv://");
+  const passwordHash = String(env.ADMIN_PASSWORD_HASH || "").trim();
+  if (passwordHash && !validBcryptHash(passwordHash))
+    throw Error("ADMIN_PASSWORD_HASH must be a valid bcrypt hash");
   const previewFromSnapshot = parseBoolean(
     env.PREVIEW_FROM_SNAPSHOT,
     nodeEnv !== "production",
@@ -95,10 +126,12 @@ export function readConfig(env = process.env) {
     previewFromSnapshot,
     previewOnly: previewFromSnapshot && !mongodbUri && nodeEnv !== "production",
     allowAnyOrigin:
-      parseBoolean(env.ALLOW_ANY_ORIGIN) && nodeEnv !== "production",
+      parseBoolean(env.ALLOW_ANY_ORIGIN) &&
+      nodeEnv !== "production" &&
+      localHosts.includes(parsedOrigin.hostname),
     mongodbUri,
     databaseName,
-    passwordHash: String(env.ADMIN_PASSWORD_HASH || "").trim(),
+    passwordHash,
     sessionHours,
     siteUrl,
     whatsapp,

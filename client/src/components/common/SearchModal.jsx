@@ -1,9 +1,12 @@
 import React from "react";
+import { useFocusTrap } from "../../hooks/useFocusTrap.js";
 import { Image } from "./Image.jsx";
 
 function SearchModal({ products, searchText, setSearchText, setSearch }) {
+  const dialogRef = useFocusTrap(true, "input");
   return (
     <div
+      ref={dialogRef}
       className="search-modal on"
       role="dialog"
       aria-modal="true"

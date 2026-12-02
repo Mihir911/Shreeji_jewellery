@@ -20,14 +20,23 @@ function ShopPage({
   if (category) params.set("category", category.id);
   if (collection) params.set("collection", collection.id);
   const list = selectProducts(products, params);
-  const setParam = (key, value) => {
-    const next = new URLSearchParams(query);
-    if (value) next.set(key, value);
-    else next.delete(key);
+  const navigate = (nextPath, next) => {
     const search = next.toString();
-    window.history.pushState({}, "", path + (search ? "?" + search : ""));
+    window.history.pushState({}, "", nextPath + (search ? "?" + search : ""));
     setQuery(search ? "?" + search : "");
     setLimit(12);
+  };
+  const setCategory = (id) => {
+    const next = new URLSearchParams(query);
+    next.delete("category");
+    next.delete("collection");
+    const target = categories.find((item) => item.id === id);
+    if (!id) navigate("/shop/", next);
+    else if (target) navigate(`/categories/${target.slug}/`, next);
+    else {
+      next.set("category", id);
+      navigate("/shop/", next);
+    }
   };
   return (
     <>
@@ -58,7 +67,7 @@ function ShopPage({
                   ((params.get("category") || "") === c.id ? " on" : "")
                 }
                 aria-pressed={(params.get("category") || "") === c.id}
-                onClick={() => setParam("category", c.id)}
+                onClick={() => setCategory(c.id)}
               >
                 {c.name}
               </button>
@@ -71,14 +80,7 @@ function ShopPage({
           onSubmit={(e) => {
             e.preventDefault();
             const p = new URLSearchParams(new FormData(e.currentTarget));
-            const search = p.toString();
-            window.history.pushState(
-              {},
-              "",
-              path + (search ? "?" + search : ""),
-            );
-            setQuery(search ? "?" + search : "");
-            setLimit(12);
+            navigate(path, p);
           }}
         >
           <label>
