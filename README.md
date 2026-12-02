@@ -71,6 +71,8 @@ The API serves the snapshot only in this local preview mode. Tests use `server/t
 | --- | --- |
 | `npm run dev` | Run API, storefront and admin together |
 | `npm run build` | Install, then build both Vite apps into `server/public` |
+| `npm run build:prod` | Build both Vite apps after dependencies are already installed |
+| `npm run build:deploy` | Ensure dev dependencies, then build both Vite apps |
 | `npm start` | Start the production Express server |
 | `npm test` | Run server contract, validation and API tests |
 | `npm run migrate` | Validate the private archive catalogue and replace MongoDB contents |
@@ -89,12 +91,80 @@ The API serves the snapshot only in this local preview mode. Tests use `server/t
 - Logout is POST-only; page navigation never mutates the session
 - `/api/health` is liveness; `/api/readyz` reports database/password readiness
 
+## Hostinger deployment
+
+Hostinger currently supports Node.js web apps across its hosting plans, and the Unlimited plan meets the requirements. Do not use static-only hosting: Express must serve the API, storefront and admin builds.
+
+Use **Website → Add Website → Node.js web app**, then import the Git repository or upload an archive. For archive uploads, exclude `.git`, `node_modules`, `oldBase` and generated `server/public` output.
+
+Configure the app in hPanel:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `/` (repository root, so both workspaces build) |
+| Framework preset | `Other` |
+| Node.js version | `22` |
+| Package manager | `npm` |
+| Build command | `build:deploy` (runs `npm run build:deploy`) |
+| Entry file | `server/src/server.js` |
+| Output directory | Leave blank (this is a custom Express server) |
+
+Hostinger installs dependencies before running the build command. Because `NODE_ENV=production` can make that install skip dev dependencies, `build:deploy` explicitly restores dev dependencies before running the two Vite builds. Do not change the root directory to `server/`; that would skip the client and admin builds.
+
+### Domain and first deploy
+
+1. Claim the included domain in hPanel and attach it as the primary domain.
+2. Choose either the apex domain or `www` as canonical and redirect the other to it.
+3. Wait for the domain and SSL certificate to become active.
+4. Set the production environment variables with the final `https://` origin, then deploy.
+5. If you deploy first on a Hostinger temporary domain, use that temporary `https://` host as `PUBLIC_ORIGIN`, then update it and redeploy after attaching the real domain.
+
+The admin host gate only accepts the hostname in `PUBLIC_ORIGIN`. If `PUBLIC_ORIGIN` is `https://example.com`, admin requests through `https://www.example.com` are rejected, so redirect non-canonical hosts.
+
+### Environment variables
+
+Set these in Hostinger's environment-variable storage, not in tracked files. Hostinger only auto-detects env templates at the app root; this repository's template is at `server/.env.example`, so add these keys manually:
+
+| Variable | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `PUBLIC_ORIGIN` | Final exact HTTPS origin, e.g. `https://example.com` |
+| `PUBLIC_SITE_URL` | Canonical public site URL, e.g. `https://example.com` |
+| `MONGODB_URI` | MongoDB Atlas `mongodb+srv://...` connection string |
+| `MONGODB_DB` | Database name, e.g. `aurelia` |
+| `ADMIN_PASSWORD_HASH` | Bcrypt hash of the admin password |
+| `ADMIN_SESSION_HOURS` | Session lifetime, default `12` |
+| `ALLOWED_ORIGINS` | Exact HTTPS origin(s), comma-separated, no paths |
+| `TRUST_PROXY` | `1` behind Hostinger's reverse proxy |
+| `PREVIEW_FROM_SNAPSHOT` | `false` |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_UPLOAD_PRESET` | Cloudinary unsigned upload preset |
+| `STORE_WHATSAPP_NUMBER` | International digits only, no `+` or spaces |
+
+Do not set `PORT`; Hostinger provides it. Do not set `VITE_API_ORIGIN` for production builds because both frontends call the same-origin `/api` path. `PUBLIC_ORIGIN` must be HTTPS in production, and it must not include a trailing slash or path.
+
+### MongoDB Atlas access
+
+Hostinger's managed database is MySQL, so keep MongoDB on Atlas. The Web App dashboard has **Connect a database → MongoDB Atlas**, which sets `MONGODB_URI` and walks through allowlisting the hosting IP. You can also add the IP manually in Atlas network access. Avoid `0.0.0.0/0`; if it is unavoidable on rotating egress, create a dedicated least-privilege Atlas user with a strong password and restrict that user to this database. The Atlas deployment must support transactions.
+
+### Post-deploy checks
+
+- `/api/health` returns `200`
+- `/api/readyz` reports `database: true` and `passwordConfigured: true`
+- `/` and `/shop/` return `200`
+- `/admin/` redirects to `/admin/login`
+- `/admin/login` loads the admin build and brand assets
+- Admin login sets the `__Host-aurelia_session` cookie and catalogue reads work
+- Logs contain no connection, origin, host or session errors
+
+Restart the app after changing environment variables. A Git push can trigger a new deployment, but external DNS and Atlas changes still require separate approval.
+
 ## Render deployment
 
 Use a Web Service with:
 
 - Root directory: repository root
-- Build command: `npm run build`
+- Build command: `npm run build:deploy`
 - Start command: `npm start`
 - Health check path: `/api/health`
 
@@ -102,7 +172,7 @@ Set the production environment variables in the provider's secret storage. Do no
 
 ## Other Node hosts
 
-The app needs Node 22.12+ and a process that runs `npm start`. On a host such as GoDaddy, select Node 22 in the hosting panel, install dependencies once, run `npm run build`, then start the server with `npm start` and configure the domain to proxy to port `4000`. Confirm that the host provides environment-variable storage and a persistent Node process before deployment. Do not use a static-only host for the API.
+The app needs Node 22.12+, environment-variable storage, a persistent Node process and outbound access to MongoDB Atlas on TCP 27017. Install dependencies, run `npm run build:deploy`, then start with `npm start` or `node server/src/server.js` from the repository root. GoDaddy Node.js hosting is not suitable because it blocks outbound Atlas connections. Do not use a static-only host for the API.
 
 ## Verification
 
